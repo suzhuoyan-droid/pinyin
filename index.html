@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>普通話拼音大冒險・課堂即時比賽版（200 題）</title>
+  <style>
+    :root {
+      --bg-sky: #EFF6FF;
+      --bg-warm: #FFFBF2;
+      --card-bg: #FFFFFF;
+      --ink-main: #1E293B;
+      --ink-sub: #475569;
+      --ink-muted: #64748B;
+      --brand-blue: #1D4ED8;
+      --brand-cyan: #0284C7;
+      --brand-red: #DC2626;
+      --brand-gold: #D97706;
+      --green-ok: #059669;
+      --green-light: #D1FAE5;
+      --red-light: #FEE2E2;
+      --border: #E2E8F0;
+      --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      color: var(--ink-main);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(160deg, #E0F2FE 0%, #FFFBF2 48%, #FEF3C7 100%);
+      background-attachment: fixed;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 18px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid #FFFFFF;
+      border-radius: var(--radius-xl);
+      padding: 12px 18px;
+      box-shadow: var(--shadow-card);
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .logo-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #2563EB, #0EA5E9);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 18px;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--brand-blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-pill.sync-ok {
+      background: #ECFDF5;
+      border-color: #6EE7B7;
+      color: #047857;
+    }
+
+    .stat-pill.sync-local {
+      background: #FFFBEB;
+      border-color: #FCD34D;
+      color: #B45309;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid transparent;
+      font-size: 15px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563EB, #1D4ED8);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.25);
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.25);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--ink-main);
+      border-color: #CBD5E1;
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 6px 12px;
+      font-size: 13px;
+      border-radius: 11px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1.5px solid #E2E8F0;
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      margin-top: 18px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 52%, #0284C7 100%);
+      color: #FFFFFF;
+      border: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.25;
+      font-weight: 900;
+    }
+
+    .hero-desc {
+      margin: 0 0 18px;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .hero-stat-item {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+    }
+
+    .hero-stat-val {
+      font-size: 22px;
+      font-weight: 900;
+      color: #FDE68A;
+    }
+
+    .hero-stat-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .role-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .role-card {
+      background: #FFFFFF;
+      border: 2px solid #E2E8F0;
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .role-card:hover {
+      transform: translateY(-2px);
+      border-color: #2563EB;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-sub);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #CBD5E1;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--ink-main);
+      background: #FFFFFF;
+    }
+
+    .pin-box {
+      background: #EFF6FF;
+      border: 2px dashed #3B82F6;
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pin-code {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: #1D4ED8;
+    }
+
+    .player-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .player-chip {
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-main);
+    }
+
+    .timer-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #FFFBEB;
+      border: 1.5px solid #FCD34D;
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+
+    .timer-num {
+      font-size: 26px;
+      font-weight: 900;
+      color: #B45309;
+    }
+
+    .timer-num.urgent {
+      color: #DC2626;
+    }
+
+    .q-prompt {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink-main);
+      margin: 0 0 18px;
+      line-height: 1.45;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-btn {
+      width: 100%;
+      min-height: 64px;
+      padding: 14px 16px;
+      border-radius: var(--radius-lg);
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--ink-main);
+      font-size: 17px;
+      font-weight: 800;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.1s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: #2563EB;
+      background: #EFF6FF;
+    }
+
+    .opt-btn.selected {
+      border-color: #1D4ED8;
+      background: #DBEAFE;
+    }
+
+    .opt-btn.correct {
+      background: var(--green-light);
+      border-color: var(--green-ok);
+      color: #065F46;
+    }
+
+    .opt-btn.wrong {
+      background: var(--red-light);
+      border-color: var(--brand-red);
+      color: #991B1B;
+    }
+
+    .opt-letter {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: #F1F5F9;
+      color: #1E293B;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .tip-panel {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid #6EE7B7;
+      background: #ECFDF5;
+    }
+
+    .podium-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      align-items: end;
+      margin: 20px 0;
+    }
+
+    @media (max-width: 680px) {
+      .podium-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .podium-card {
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      text-align: center;
+      border: 2px solid #E2E8F0;
+      background: #F8FAFC;
+    }
+
+    .podium-card.rank-1 {
+      background: linear-gradient(180deg, #FEF3C7 0%, #FFFFFF 100%);
+      border-color: #F59E0B;
+      padding-top: 26px;
+      padding-bottom: 26px;
+    }
+
+    .podium-card.rank-2 {
+      background: linear-gradient(180deg, #F1F5F9 0%, #FFFFFF 100%);
+      border-color: #94A3B8;
+    }
+
+    .podium-card.rank-3 {
+      background: linear-gradient(180deg, #FFEDD5 0%, #FFFFFF 100%);
+      border-color: #FB923C;
+    }
+
+    table.score-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    table.score-table th, table.score-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #E2E8F0;
+      text-align: left;
+    }
+
+    table.score-table th {
+      background: #F8FAFC;
+      font-weight: 800;
+      color: var(--ink-sub);
+    }
+
+    .cat-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #DBEAFE;
+      color: #1E40AF;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="topbar">
+      <div class="brand-box" onclick="goHome()">
+        <div class="logo-emblem">拼音</div>
+        <div>
+          <p class="brand-title">普通話拼音大冒險・班級比賽版</p>
+          <p class="brand-sub">22 人班級即時賽 · 每題 30 秒 · 只計準確率（答對 +100 分）</p>
+        </div>
+      </div>
+      <div class="top-controls">
+        <span class="stat-pill sync-ok" id="syncStatusPill">Firebase 連線：準備中</span>
+        <button class="btn btn-outline btn-sm" type="button" id="soundBtn" onclick="toggleSound()">音效：開</button>
+        <button class="btn btn-outline btn-sm" type="button" onclick="goHome()">回首頁</button>
+      </div>
+    </header>
+
+    <main id="appMain"></main>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script>
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDQ17eAw8I2gKjQcCavIErjdLjGiqtJcoA",
+      authDomain: "hk-pinyin-kahoot.firebaseapp.com",
+      databaseURL: "https://hk-pinyin-kahoot-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "hk-pinyin-kahoot",
+      storageBucket: "hk-pinyin-kahoot.firebasestorage.app",
+      messagingSenderId: "244514252985",
+      appId: "1:244514252985:web:09cf277a3a05d09e701368",
+      measurementId: "G-9XWXT21WNT"
+    };
+
+    const QUESTION_TIME_LIMIT = 30;
+    const POINTS_PER_CORRECT = 100;
+    const MAX_CLASS_SIZE = 22;
+    const LOCAL_ROOM_PREFIX = "hk_pinyin_kahoot_room_";
+
+const QUESTIONS = [
+      // ================= 【聲母辨析】 1 - 70 =================
+      { id: 1, cat: "聲母辨析", q: "「製造」的正確普通話拼音是哪一項？", opts: ["zhì zào", "zì zhào", "zhì zhào", "zì zào"], ans: 0, tip: "「製」是翹舌音 zhì，「造」是平舌音 zào，合起來是「一翹一平」zhì zào。" },
+      { id: 2, cat: "聲母辨析", q: "「資助」的正確普通話拼音是哪一項？", opts: ["zhī zhù", "zī zhù", "zhī zù", "zī zù"], ans: 1, tip: "「資」是平舌音 zī，「助」是翹舌音 zhù，合起來是「一平一翹」zī zhù。" },
+      { id: 3, cat: "聲母辨析", q: "「實施」兩個字的聲母有什麼特點？", opts: ["都是平舌音 s", "都是翹舌音 sh", "前平後翹", "前翹後平"], ans: 1, tip: "「實施」讀作 shí shī，兩個字都是翹舌音 sh。" },
+      { id: 4, cat: "聲母辨析", q: "「知識」的正確普通話拼音是哪一項？", opts: ["zī shí", "zhī shi", "zhī sì", "zī sì"], ans: 1, tip: "「知」和「識」都是翹舌音，「識」在「知識」中常讀輕聲 zhī shi。" },
+      { id: 5, cat: "聲母辨析", q: "下列哪一組詞語的聲母全部都是平舌音（z / c / s）？", opts: ["私人、從此", "詩人、春筍", "支持、組織", "成長、思索"], ans: 0, tip: "「私人 sī rén」和「從此 cóng cǐ」的聲母全部是平舌音 s 和 c。" },
+      { id: 6, cat: "聲母辨析", q: "「春筍」的正確普通話拼音是哪一項？", opts: ["cūn sǔn", "chūn sǔn", "cūn shǔn", "chūn shǔn"], ans: 1, tip: "「春」是翹舌音 chūn，「筍」是平舌音 sǔn。" },
+      { id: 7, cat: "聲母辨析", q: "「詩人」與「私人」在聲母上的區別是？", opts: ["「詩」是 sh，「私」是 s", "「詩」是 s，「私」是 sh", "兩者都是 sh", "兩者都是 s"], ans: 0, tip: "「詩人」讀 shī rén（翹舌），「私人」讀 sī rén（平舌）。" },
+      { id: 8, cat: "聲母辨析", q: "「組織」的正確普通話拼音是哪一項？", opts: ["zhǔ zī", "zǔ zhī", "zǔ zī", "zhǔ zhī"], ans: 1, tip: "「組」是平舌音 zǔ，「織」是翹舌音 zhī。" },
+      { id: 9, cat: "聲母辨析", q: "「雜誌」的正確普通話拼音是哪一項？", opts: ["zhá zì", "zá zhì", "zá zì", "zhá zhì"], ans: 1, tip: "「雜」是平舌音 zá，「誌」是翹舌音 zhì。" },
+      { id: 10, cat: "聲母辨析", q: "「算術」的正確普通話拼音是哪一項？", opts: ["shuàn sù", "suàn shù", "suàn sù", "shuàn shù"], ans: 1, tip: "「算」是平舌音 suàn，「術」是翹舌音 shù。" },
+      { id: 11, cat: "聲母辨析", q: "「暫時」的正確普通話拼音是哪一項？", opts: ["zhàn sí", "zàn shí", "zàn sí", "zhàn shí"], ans: 1, tip: "「暫」是平舌音 zàn，「時」是翹舌音 shí。" },
+      { id: 12, cat: "聲母辨析", q: "「宿舍」的正確普通話拼音是哪一項？", opts: ["shù sè", "sù shè", "sù sè", "shù shè"], ans: 1, tip: "「宿」是平舌音 sù，「舍」是翹舌音 shè。" },
+      { id: 13, cat: "聲母辨析", q: "「自私」兩個字的聲母分別是？", opts: ["z 和 s", "zh 和 sh", "z 和 sh", "zh 和 s"], ans: 0, tip: "「自私」讀 zì sī，兩個字都是平舌音。" },
+      { id: 14, cat: "聲母辨析", q: "「支持」兩個字的聲母分別是？", opts: ["z 和 c", "zh 和 ch", "z 和 ch", "zh 和 c"], ans: 1, tip: "「支持」讀 zhī chí，兩個字都是翹舌音。" },
+      { id: 15, cat: "聲母辨析", q: "「採摘」的正確普通話拼音是哪一項？", opts: ["chǎi zāi", "cǎi zhāi", "cǎi zāi", "chǎi zhāi"], ans: 1, tip: "「採」是平舌音 cǎi，「摘」是翹舌音 zhāi。" },
+      { id: 16, cat: "聲母辨析", q: "「操場」的正確普通話拼音是哪一項？", opts: ["chāo cǎng", "cāo chǎng", "cāo cǎng", "chāo chǎng"], ans: 1, tip: "「操」是平舌音 cāo，「場」是翹舌音 chǎng。" },
+      { id: 17, cat: "聲母辨析", q: "「早晨」的正確普通話拼音是哪一項？", opts: ["zhǎo cén", "zǎo chén", "zǎo cén", "zhǎo chén"], ans: 1, tip: "「早」是平舌音 zǎo，「晨」是翹舌音 chén。" },
+      { id: 18, cat: "聲母辨析", q: "「資產」的正確普通話拼音是哪一項？", opts: ["zhī cǎn", "zī chǎn", "zī cǎn", "zhī chǎn"], ans: 1, tip: "「資」是平舌音 zī，「產」是翹舌音 chǎn。" },
+      { id: 19, cat: "聲母辨析", q: "「財產」兩個字的聲母分別是？", opts: ["c 和 ch", "ch 和 c", "都是 c", "都是 ch"], ans: 0, tip: "「財產」讀 cái chǎn，「財」平舌 c，「產」翹舌 ch。" },
+      { id: 20, cat: "聲母辨析", q: "「神聖」兩個字的聲母有什麼特點？", opts: ["都是翹舌音 sh", "都是平舌音 s", "前平後翹", "前翹後平"], ans: 0, tip: "「神聖」讀 shén shèng，兩個字都是翹舌音 sh。" },
+      { id: 21, cat: "聲母辨析", q: "「森林」的第一個字「森」聲母是什麼？", opts: ["s（平舌音）", "sh（翹舌音）", "c（平舌音）", "ch（翹舌音）"], ans: 0, tip: "「森林」讀 sēn lín，「森」是平舌音 s。" },
+      { id: 22, cat: "聲母辨析", q: "「仍然」兩個字的聲母是什麼？", opts: ["l", "r", "n", "y"], ans: 1, tip: "「仍然」讀 réng rán，聲母都是翹舌濁擦音 r，注意舌尖上翹，不要讀成邊音 l。" },
+      { id: 23, cat: "聲母辨析", q: "「容忍」的正確普通話拼音是哪一項？", opts: ["lóng lěn", "róng rěn", "yóng yěn", "nóng něn"], ans: 1, tip: "「容忍」讀 róng rěn，兩個字聲母都是 r。" },
+      { id: 24, cat: "聲母辨析", q: "「熱鬧」的正確普通話拼音是哪一項？", opts: ["lè nào", "rè nao", "rè lao", "yè nao"], ans: 1, tip: "「熱」聲母是 r，「鬧」聲母是鼻音 n，讀作 rè nao。" },
+      { id: 25, cat: "聲母辨析", q: "「男女」兩個字的聲母都是哪一個？", opts: ["邊音 l", "鼻音 n", "翹舌音 r", "零聲母"], ans: 1, tip: "「男女」讀 nán nǚ，兩個字都是舌尖中鼻音 n，發音時氣流從鼻腔出來。" },
+      { id: 26, cat: "聲母辨析", q: "「南寧」的正確普通話拼音是哪一項？", opts: ["lán líng", "nán níng", "nán líng", "lán níng"], ans: 1, tip: "「南」和「寧」聲母都是鼻音 n，讀作 nán níng。" },
+      { id: 27, cat: "聲母辨析", q: "「流連」兩個字的聲母都是哪一個？", opts: ["鼻音 n", "邊音 l", "翹舌音 r", "舌根音 g"], ans: 1, tip: "「流連」讀 liú lián，兩個字都是邊音 l。" },
+      { id: 28, cat: "聲母辨析", q: "「能力」的正確普通話拼音是哪一項？", opts: ["léng nì", "néng lì", "néng nì", "léng lì"], ans: 1, tip: "「能」是鼻音 n，「力」是邊音 l，讀作 néng lì。" },
+      { id: 29, cat: "聲母辨析", q: "「留念」的正確普通話拼音是哪一項？", opts: ["niú liàn", "liú niàn", "liú liàn", "niú niàn"], ans: 1, tip: "「留」是邊音 l，「念」是鼻音 n，讀作 liú niàn。" },
+      { id: 30, cat: "聲母辨析", q: "「老農」的正確普通話拼音是哪一項？", opts: ["nǎo lóng", "lǎo nóng", "lǎo lóng", "nǎo nóng"], ans: 1, tip: "「老」是邊音 l，「農」是鼻音 n，讀作 lǎo nóng。" },
+      { id: 31, cat: "聲母辨析", q: "「腦力」的正確普通話拼音是哪一項？", opts: ["lǎo nì", "nǎo lì", "nǎo nì", "lǎo lì"], ans: 1, tip: "「腦」是鼻音 n，「力」是邊音 l，讀作 nǎo lì。" },
+      { id: 32, cat: "聲母辨析", q: "「冷暖」的正確普通話拼音是哪一項？", opts: ["něng luǎn", "lěng nuǎn", "lěng luǎn", "něng nuǎn"], ans: 1, tip: "「冷」是邊音 l，「暖」是鼻音 n，讀作 lěng nuǎn。" },
+      { id: 33, cat: "聲母辨析", q: "「努力」的正確普通話拼音是哪一項？", opts: ["lǔ nì", "nǔ lì", "nǔ nì", "lǔ lì"], ans: 1, tip: "「努」是鼻音 n，「力」是邊音 l，讀作 nǔ lì。" },
+      { id: 34, cat: "聲母辨析", q: "「泥濘」兩個字的聲母都是？", opts: ["邊音 l", "鼻音 n", "前鼻後邊", "前邊後鼻"], ans: 1, tip: "「泥濘」讀 ní nìng，聲母都是鼻音 n。" },
+      { id: 35, cat: "聲母辨析", q: "「瀏覽」兩個字的聲母都是？", opts: ["鼻音 n", "邊音 l", "前鼻後邊", "前邊後鼻"], ans: 1, tip: "「瀏覽」讀 liú lǎn，聲母都是邊音 l。" },
+      { id: 36, cat: "聲母辨析", q: "「發奮」與「劃分」在聲母上的區別是？", opts: ["「發」是 f，「劃」是 h", "「發」是 h，「劃」是 f", "兩者都是 f", "兩者都是 h"], ans: 0, tip: "「發奮」讀 fā fèn（唇齒音 f），「劃分」讀 huà fēn（h 與 f）。" },
+      { id: 37, cat: "聲母辨析", q: "「發揮」的正確普通話拼音是哪一項？", opts: ["huā fēi", "fā huī", "fā fēi", "huā huī"], ans: 1, tip: "「發」是唇齒音 f，「揮」是舌根音 h，讀作 fā huī。" },
+      { id: 38, cat: "聲母辨析", q: "「化肥」的正確普通話拼音是哪一項？", opts: ["fà huéi", "huà féi", "huà huéi", "fà féi"], ans: 1, tip: "「化」聲母是 h，「肥」聲母是 f，讀作 huà féi。" },
+      { id: 39, cat: "聲母辨析", q: "「防範」兩個字的聲母都是哪一個？", opts: ["h", "f", "p", "b"], ans: 1, tip: "「防範」讀 fáng fàn，聲母都是唇齒音 f（上齒輕觸下唇）。" },
+      { id: 40, cat: "聲母辨析", q: "「荒廢」的正確普通話拼音是哪一項？", opts: ["fāng huèi", "huāng fèi", "huāng huèi", "fāng fèi"], ans: 1, tip: "「荒」聲母是 h，「廢」聲母是 f，讀作 huāng fèi。" },
+      { id: 41, cat: "聲母辨析", q: "「豐富」兩個字的聲母都是？", opts: ["f", "h", "p", "m"], ans: 0, tip: "「豐富」讀 fēng fù，聲母都是唇齒音 f。" },
+      { id: 42, cat: "聲母辨析", q: "「恢復」的正確普通話拼音是哪一項？", opts: ["fēi hù", "huī fù", "huī hù", "fēi fù"], ans: 1, tip: "「恢」聲母是 h，「復」聲母是 f，讀作 huī fù。" },
+      { id: 43, cat: "聲母辨析", q: "「飛行」的正確普通話拼音是哪一項？", opts: ["huēi xíng", "fēi xíng", "fēi híng", "huēi híng"], ans: 1, tip: "「飛」聲母是 f，「行」聲母是舌面音 x，讀作 fēi xíng。" },
+      { id: 44, cat: "聲母辨析", q: "「繁華」的正確普通話拼音是哪一項？", opts: ["huán fá", "fán huá", "fán fá", "huán huá"], ans: 1, tip: "「繁」是唇齒音 f，「華」是舌根音 h，讀作 fán huá。" },
+      { id: 45, cat: "聲母辨析", q: "「反悔」的正確普通話拼音是哪一項？", opts: ["huǎn fěi", "fǎn huǐ", "fǎn fěi", "huǎn huǐ"], ans: 1, tip: "「反」聲母是 f，「悔」聲母是 h，讀作 fǎn huǐ。" },
+      { id: 46, cat: "聲母辨析", q: "「彷彿」的正確普通話拼音是哪一項？", opts: ["fǎng fú", "huǎng hú", "fǎng hú", "huǎng fú"], ans: 0, tip: "「彷彿」讀 fǎng fú，兩個字聲母都是 f。" },
+      { id: 47, cat: "聲母辨析", q: "下列哪一組聲母全部是「送氣音」？", opts: ["b、d、g、j", "p、t、k、q", "m、n、l、r", "z、zh、j、b"], ans: 1, tip: "p、t、k、q、ch、c 是送氣清音，發音時口腔呼出較強氣流。" },
+      { id: 48, cat: "聲母辨析", q: "「爆發」的「爆」聲母是哪一個？", opts: ["p（送氣）", "b（不送氣）", "m", "f"], ans: 1, tip: "「爆發」讀 bào fā，「爆」是不送氣音 b，不要誤讀為 pào。" },
+      { id: 49, cat: "聲母辨析", q: "「批評」兩個字的聲母都是哪一個？", opts: ["不送氣音 b", "送氣音 p", "唇齒音 f", "鼻音 m"], ans: 1, tip: "「批評」讀 pī píng，兩個字都是送氣音 p。" },
+      { id: 50, cat: "聲母辨析", q: "「提拔」的正確普通話拼音是哪一項？", opts: ["dī pá", "tí bá", "dī bá", "tí pá"], ans: 1, tip: "「提」是送氣音 t，「拔」是不送氣音 b，讀作 tí bá。" },
+      { id: 51, cat: "聲母辨析", q: "「態度」的正確普通話拼音是哪一項？", opts: ["dài tù", "tài dù", "dài dù", "tài tù"], ans: 1, tip: "「態」是送氣音 t，「度」是不送氣音 d，讀作 tài dù。" },
+      { id: 52, cat: "聲母辨析", q: "「克服」的「克」聲母是哪一個？", opts: ["g（不送氣）", "k（送氣）", "h", "q"], ans: 1, tip: "「克服」讀 kè fú，「克」是送氣舌根音 k。" },
+      { id: 53, cat: "聲母辨析", q: "「灌溉」兩個字的聲母都是哪一個？", opts: ["k", "g", "h", "j"], ans: 1, tip: "「灌溉」讀 guàn gài，聲母都是不送氣舌根音 g。" },
+      { id: 54, cat: "聲母辨析", q: "「積極」兩個字的聲母都是哪一個？", opts: ["q", "j", "x", "z"], ans: 1, tip: "「積極」讀 jī jí，聲母都是不送氣舌面音 j。" },
+      { id: 55, cat: "聲母辨析", q: "「齊全」兩個字的聲母都是哪一個？", opts: ["j", "q", "x", "ch"], ans: 1, tip: "「齊全」讀 qí quán，聲母都是送氣舌面音 q。" },
+      { id: 56, cat: "聲母辨析", q: "「機器」的正確普通話拼音是哪一項？", opts: ["qī jì", "jī qì", "jī jì", "qī qì"], ans: 1, tip: "「機」是不送氣音 j，「器」是送氣音 q，讀作 jī qì。" },
+      { id: 57, cat: "聲母辨析", q: "「請求」的正確普通話拼音是哪一項？", opts: ["jǐng jiú", "qǐng qiú", "qǐng jiú", "jǐng qiú"], ans: 1, tip: "「請」和「求」聲母都是送氣舌面音 q，讀作 qǐng qiú。" },
+      { id: 58, cat: "聲母辨析", q: "「繼續」的正確普通話拼音是哪一項？", opts: ["qì xù", "jì xù", "jì sù", "qì sù"], ans: 1, tip: "「繼」聲母是 j，「續」聲母是 x，讀作 jì xù。" },
+      { id: 59, cat: "聲母辨析", q: "「西安」為了避免音節界限混淆，正確拼寫應該加上什麼符號？", opts: ["連字符 -", "隔音符號 '（xī'ān）", "頓號 、", "無需任何符號"], ans: 1, tip: "a、o、e 開頭的音節連接在其他音節後面時，要用隔音符號「'」隔開，寫作 xī'ān。" },
+      { id: 60, cat: "聲母辨析", q: "「方案」的正確普通話拼音拼寫是哪一項？", opts: ["fāngàn", "fāng'àn", "fāng-àn", "fāng àn"], ans: 1, tip: "「案」以 a 開頭，接在 fāng 後面必須加隔音符號，寫作 fāng'àn。" },
+      { id: 61, cat: "聲母辨析", q: "「酷愛」的正確普通話拼音拼寫是哪一項？", opts: ["kùài", "kù'ài", "kù-ài", "kuài"], ans: 1, tip: "若不加隔音符號會看成 kuài（快），加上隔音符號寫作 kù'ài。" },
+      { id: 62, cat: "聲母辨析", q: "「皮襖」的正確普通話拼音拼寫是哪一項？", opts: ["píǎo", "pí'ǎo", "piǎo", "pí-ǎo"], ans: 1, tip: "不加隔音符號會看成 piǎo（漂），因此必須寫作 pí'ǎo。" },
+      { id: 63, cat: "聲母辨析", q: "「海鷗」的正確普通話拼音拼寫是哪一項？", opts: ["hǎiōu", "hǎi'ōu", "hǎi-ōu", "hāi'ōu"], ans: 1, tip: "「鷗」以 o 開頭，接在 hǎi 後面要加隔音符號，寫作 hǎi'ōu。" },
+      { id: 64, cat: "聲母辨析", q: "「天安門」的正確普通話拼音拼寫是哪一項？", opts: ["Tiānānmén", "Tiān'ānmén", "Tiān-ān-mén", "Tiān ānmén"], ans: 1, tip: "「安」以 a 開頭，連接在 Tiān 後面應加隔音符號：Tiān'ānmén。" },
+      { id: 65, cat: "聲母辨析", q: "下列哪一個詞語拼寫時「不需要」使用隔音符號？", opts: ["平安（píng'ān）", "激昂（jī'áng）", "花園（huāyuán）", "名額（míng'é）"], ans: 2, tip: "「花園」的「園」以 y 開頭，不是 a、o、e 開頭的零聲母音節，無需加隔音符號。" },
+      { id: 66, cat: "聲母辨析", q: "「安靜」的「安（ān）」屬於哪一類音節？", opts: ["零聲母音節", "翹舌音音節", "邊音音節", "送氣音音節"], ans: 0, tip: "沒有輔音聲母、直接由韻母開頭的音節稱為「零聲母音節」，如 ān、ài、ōu。" },
+      { id: 67, cat: "聲母辨析", q: "普通話聲母表中，一共有多少個輔音聲母？", opts: ["18 個", "21 個", "23 個", "24 個"], ans: 1, tip: "《漢語拼音方案》規定普通話共有 21 個輔音聲母（y、w 為隔音字母）。" },
+      { id: 68, cat: "聲母辨析", q: "「粗心」的「粗」與「出租」的「出」，聲母分別是？", opts: ["c 和 ch", "ch 和 c", "z 和 zh", "s 和 sh"], ans: 0, tip: "「粗」是平舌音 cū，「出」是翹舌音 chū。" },
+      { id: 69, cat: "聲母辨析", q: "「暫且」的正確普通話拼音是哪一項？", opts: ["zhàn qiě", "zàn qiě", "zàn jiě", "zhàn jiě"], ans: 1, tip: "「暫」是平舌音 zàn，「且」是送氣音 qiě，讀作 zàn qiě。" },
+      { id: 70, cat: "聲母辨析", q: "「參差」的正確普通話拼音是哪一項？", opts: ["cān chā", "cēn cī", "chēn chī", "cān cī"], ans: 1, tip: "「參差」形容長短高低不齊，讀作 cēn cī，兩個字都是平舌音 c。" },
+
+      // ================= 【韻母辨析】 71 - 140 =================
+      { id: 71, cat: "韻母辨析", q: "「人民」與「人名」在韻母上的主要區別是？", opts: ["「民」是前鼻音 -n，「名」是後鼻音 -ng", "「民」是後鼻音 -ng，「名」是前鼻音 -n", "兩者都是前鼻音 -n", "兩者都是後鼻音 -ng"], ans: 0, tip: "「人民」讀 rén mín（前鼻音），「人名」讀 rén míng（後鼻音）。" },
+      { id: 72, cat: "韻母辨析", q: "「頻繁」的正確普通話拼音是哪一項？", opts: ["píng fáng", "pín fán", "pín fáng", "píng fán"], ans: 1, tip: "「頻繁」兩個字都是前鼻音，讀作 pín fán。" },
+      { id: 73, cat: "韻母辨析", q: "「平凡」的正確普通話拼音是哪一項？", opts: ["pín fán", "píng fán", "píng fáng", "pín fáng"], ans: 1, tip: "「平」是後鼻音 píng，「凡」是前鼻音 fán，讀作 píng fán。" },
+      { id: 74, cat: "韻母辨析", q: "「森林」與「生靈」在韻母上的區別是？", opts: ["「森林」全前鼻音，「生靈」全後鼻音", "「森林」全後鼻音，「生靈」全前鼻音", "兩者都是前鼻音", "兩者都是後鼻音"], ans: 0, tip: "「森林」讀 sēn lín（前鼻音 -n），「生靈」讀 shēng líng（後鼻音 -ng）。" },
+      { id: 75, cat: "韻母辨析", q: "「親生」的正確普通話拼音是哪一項？", opts: ["qīng shēn", "qīn shēng", "qīn shēn", "qīng shēng"], ans: 1, tip: "「親」是前鼻音 qīn，「生」是後鼻音 shēng，讀作 qīn shēng。" },
+      { id: 76, cat: "韻母辨析", q: "「輕聲」兩個字的韻母都是哪一類？", opts: ["前鼻音 -n", "後鼻音 -ng", "複韻母", "單韻母"], ans: 1, tip: "「輕聲」讀 qīng shēng，兩個字都是後鼻音 -ng。" },
+      { id: 77, cat: "韻母辨析", q: "「金銀」的正確普通話拼音是哪一項？", opts: ["jīng yíng", "jīn yín", "jīn yíng", "jīng yín"], ans: 1, tip: "「金銀」兩個字都是前鼻音，讀作 jīn yín。" },
+      { id: 78, cat: "韻母辨析", q: "「晶瑩」的正確普通話拼音是哪一項？", opts: ["jīn yín", "jīng yíng", "jīn yíng", "jīng yín"], ans: 1, tip: "「晶瑩」兩個字都是後鼻音，讀作 jīng yíng。" },
+      { id: 79, cat: "韻母辨析", q: "「認真」兩個字的韻母都是哪一類？", opts: ["後鼻音 -ng", "前鼻音 -n", "前鼻後後鼻", "前後鼻混合"], ans: 1, tip: "「認真」讀 rèn zhēn，兩個字都是前鼻音 -n。" },
+      { id: 80, cat: "韻母辨析", q: "「認證」的正確普通話拼音是哪一項？", opts: ["rèng zhēn", "rèn zhèng", "rèn zhēn", "rèng zhèng"], ans: 1, tip: "「認」是前鼻音 rèn，「證」是後鼻音 zhèng，讀作 rèn zhèng。" },
+      { id: 81, cat: "韻母辨析", q: "「真正」的正確普通話拼音是哪一項？", opts: ["zhēng zhèn", "zhēn zhèng", "zhēn zhèn", "zhēng zhèng"], ans: 1, tip: "「真」是前鼻音 zhēn，「正」是後鼻音 zhèng，讀作 zhēn zhèng。" },
+      { id: 82, cat: "韻母辨析", q: "「純正」的正確普通話拼音是哪一項？", opts: ["chún zhèn", "chún zhèng", "chóng zhèng", "chún zèng"], ans: 1, tip: "「純」是前鼻音 chún，「正」是後鼻音 zhèng，讀作 chún zhèng。" },
+      { id: 83, cat: "韻母辨析", q: "「心靈」的正確普通話拼音是哪一項？", opts: ["xīng lín", "xīn líng", "xīn lín", "xīng líng"], ans: 1, tip: "「心」是前鼻音 xīn，「靈」是後鼻音 líng，讀作 xīn líng。" },
+      { id: 84, cat: "韻母辨析", q: "「命令」的正確普通話拼音是哪一項？", opts: ["mìn lìn", "mìng lìng", "mìng lìn", "mìn lìng"], ans: 1, tip: "「命令」兩個字都是後鼻音，讀作 mìng lìng。" },
+      { id: 85, cat: "韻母辨析", q: "「風箏」的正確普通話拼音是哪一項？", opts: ["fēn zhēn", "fēng zheng", "fēng zhēn", "fēn zheng"], ans: 1, tip: "「風」是後鼻音 fēng，「箏」也是後鼻音（詞尾常讀輕聲），讀作 fēng zheng。" },
+      { id: 86, cat: "韻母辨析", q: "「勇敢」的正確普通話拼音是哪一項？", opts: ["yǒn gǎng", "yǒng gǎn", "yǒng gǎng", "yǒn gǎn"], ans: 1, tip: "「勇」是後鼻音 yǒng，「敢」是前鼻音 gǎn，讀作 yǒng gǎn。" },
+      { id: 87, cat: "韻母辨析", q: "「溫暖」兩個字的韻母都是哪一類？", opts: ["前鼻音 -n", "後鼻音 -ng", "單韻母", "整體認讀"], ans: 0, tip: "「溫暖」讀 wēn nuǎn，韻母 uen（省寫為 un）和 uan 都是前鼻音韻母。" },
+      { id: 88, cat: "韻母辨析", q: "「光明」兩個字的韻母都是哪一類？", opts: ["前鼻音 -n", "後鼻音 -ng", "前鼻後後鼻", "後鼻前前鼻"], ans: 1, tip: "「光明」讀 guāng míng，uang 和 ing 都是後鼻音韻母。" },
+      { id: 89, cat: "韻母辨析", q: "「英雄」兩個字的韻母都是哪一類？", opts: ["前鼻音 -n", "後鼻音 -ng", "複韻母", "單韻母"], ans: 1, tip: "「英雄」讀 yīng xióng，ing 和 iong 都是後鼻音韻母。" },
+      { id: 90, cat: "韻母辨析", q: "「青春」的正確普通話拼音是哪一項？", opts: ["qīn chōng", "qīng chūn", "qīng chōng", "qīn chūn"], ans: 1, tip: "「青」是後鼻音 qīng，「春」是前鼻音 chūn，讀作 qīng chūn。" },
+      { id: 91, cat: "韻母辨析", q: "韻母 uei 與聲母相拼時需要省寫中間的 e，因此「歸還」的正確拼寫是？", opts: ["guēi huán", "guī huán", "gūi huán", "guī hán"], ans: 1, tip: "uei 前面有聲母時省寫為 ui，所以「歸」拼作 guī。" },
+      { id: 92, cat: "韻母辨析", q: "韻母 iou 與聲母相拼時需要省寫中間的 o，因此「優秀」的正確拼寫是？", opts: ["yōu xiòu", "yōu xiù", "yiōu xiù", "yōu xìu"], ans: 1, tip: "「優」是零聲母，寫作 yōu；「秀」有聲母 x，iou 省寫為 iu，拼作 xiù。" },
+      { id: 93, cat: "韻母辨析", q: "「水牛」的正確普通話拼音拼寫是哪一項？", opts: ["shuěi nióu", "shuǐ niú", "shǔi níu", "shuǐ nióu"], ans: 1, tip: "uei 省寫為 ui（shuǐ），iou 省寫為 iu（niú），聲調標在後一個字母上。" },
+      { id: 94, cat: "韻母辨析", q: "韻母 uen 與聲母相拼時省寫為 un，因此「輪船」的正確拼寫是？", opts: ["luén chuán", "lún chuán", "lóng chuán", "lún chán"], ans: 1, tip: "uen 加上聲母 l 後省寫為 un，拼作 lún chuán。" },
+      { id: 95, cat: "韻母辨析", q: "「旅遊」的正確普通話拼音拼寫是哪一項？", opts: ["lǔ yóu", "lǚ yóu", "lu yóu", "lǚ yó"], ans: 1, tip: "聲母 l 與 ü 相拼時，ü 上的兩點「必須保留」，以免與 lǔ（魯）混淆。" },
+      { id: 96, cat: "韻母辨析", q: "「女子」的正確普通話拼音拼寫是哪一項？", opts: ["nǔ zǐ", "nǚ zǐ", "nu zǐ", "nǚ zhǐ"], ans: 1, tip: "聲母 n 與 ü 相拼時，ü 上的兩點必須保留，寫作 nǚ zǐ。" },
+      { id: 97, cat: "韻母辨析", q: "「規矩」的正確普通話拼音拼寫是哪一項？", opts: ["guī jǚ", "guī ju", "guēi ju", "guī jǔ"], ans: 1, tip: "j、q、x 與 ü 相拼時，ü 上兩點要省去；「矩」在「規矩」中讀輕聲 guī ju。" },
+      { id: 98, cat: "韻母辨析", q: "「區域」的正確普通話拼音拼寫是哪一項？", opts: ["qǖ yǜ", "qū yù", "qū yǜ", "qǖ yù"], ans: 1, tip: "q 和 y 與 ü 相拼時，ü 上兩點都要省去，寫作 qū yù。" },
+      { id: 99, cat: "韻母辨析", q: "「捐款」的正確普通話拼音拼寫是哪一項？", opts: ["jüān kuǎn", "juān kuǎn", "juān kǎn", "jüān kǎn"], ans: 1, tip: "j 與 üan 相拼去掉兩點，拼作 juān kuǎn。" },
+      { id: 100, cat: "韻母辨析", q: "「允許」的正確普通話拼音拼寫是哪一項？", opts: ["yǚn xǚ", "yǔn xǔ", "yǔn xǚ", "yǚn xǔ"], ans: 1, tip: "y 和 x 與 ü 相拼都要去掉兩點，寫作 yǔn xǔ。" },
+      { id: 101, cat: "韻母辨析", q: "「略微」的正確普通話拼音拼寫是哪一項？", opts: ["lüè wēi", "luè wēi", "lüè uēi", "liè wēi"], ans: 0, tip: "l 與 üe 相拼時，ü 上兩點必須保留，寫作 lüè wēi。" },
+      { id: 102, cat: "韻母辨析", q: "「虐待」的正確普通話拼音拼寫是哪一項？", opts: ["nuè dài", "nüè dài", "niè dài", "nüè tài"], ans: 1, tip: "n 與 üe 相拼時，ü 上兩點必須保留，寫作 nüè dài。" },
+      { id: 103, cat: "韻母辨析", q: "「雀躍」的正確普通話拼音拼寫是哪一項？", opts: ["qüè yüè", "què yuè", "què yüè", "qüè yuè"], ans: 1, tip: "q 和 y 與 üe 相拼均去掉兩點，寫作 què yuè。" },
+      { id: 104, cat: "韻母辨析", q: "「綠色」的正確普通話拼音拼寫是哪一項？", opts: ["lù sè", "lǜ sè", "lǜ shè", "lù shè"], ans: 1, tip: "「綠」聲母為 l，ü 上兩點必須保留，讀作 lǜ sè。" },
+      { id: 105, cat: "韻母辨析", q: "「努力」與「女力」的第一個字拼音分別是？", opts: ["nǔ 和 nǚ", "nǚ 和 nǔ", "都是 nǔ", "都是 nǚ"], ans: 0, tip: "「努」是合口呼 u（nǔ），「女」是撮口呼 ü（nǚ），兩點不能混淆。" },
+      { id: 106, cat: "韻母辨析", q: "下列哪一個音節是「整體認讀音節」，拼寫時不能拆開拼讀？", opts: ["zhī", "zhuā", "zhōng", "zhǎng"], ans: 0, tip: "zhi、chi、shi、ri、zi、ci、si 都是整體認讀音節，直接認讀，不拼讀。" },
+      { id: 107, cat: "韻母辨析", q: "下列哪一組全部都是「整體認讀音節」？", opts: ["yi、wu、yu、ye", "ya、wa、yo、wo", "ai、ei、ui、ao", "an、en、in、un"], ans: 0, tip: "yi、wu、yu、ye、yue、yuan、yin、yun、ying 都是整體認讀音節。" },
+      { id: 108, cat: "韻母辨析", q: "「月圓」兩個字的拼音「yuè yuán」有什麼共同特點？", opts: ["都是整體認讀音節", "都是平舌音", "都是後鼻音", "都有輔音聲母"], ans: 0, tip: "yue 和 yuan 都屬於 16 個整體認讀音節。" },
+      { id: 109, cat: "韻母辨析", q: "「音樂」的「音（yīn）」與「英勇」的「英（yīng）」有什麼不同？", opts: ["yīn 是前鼻音，yīng 是後鼻音", "yīn 是後鼻音，yīng 是前鼻音", "兩者都是前鼻音", "兩者都是後鼻音"], ans: 0, tip: "yīn 和 yīng 雖都是整體認讀音節，但 yīn 屬前鼻音，yīng 屬後鼻音。" },
+      { id: 110, cat: "韻母辨析", q: "「白雲」的「雲（yún）」屬於哪一類音節？", opts: ["整體認讀音節", "翹舌音音節", "後鼻音音節", "開口呼音節"], ans: 0, tip: "yun 是整體認讀音節，由 y 和 ün 組成（省去兩點）。" },
+      { id: 111, cat: "韻母辨析", q: "「兒童」的「兒（ér）」韻母有什麼特別之處？", opts: ["是特殊捲舌單韻母，不與任何聲母相拼", "可以和 b、p、m 相拼", "是後鼻音韻母", "是平舌音音節"], ans: 0, tip: "er 是特殊捲舌單韻母，只能自成音節，不與任何聲母相拼。" },
+      { id: 112, cat: "韻母辨析", q: "普通話「兒化韻」在拼音書寫時，通常在原音節後面加上哪個字母表示？", opts: ["l", "r", "e", "n"], ans: 1, tip: "如「花兒」寫作 huār，「鳥兒」寫作 niǎor，用 r 表示兒化捲舌動作。" },
+      { id: 113, cat: "韻母辨析", q: "「蝴蝶」的正確普通話拼音是哪一項？", opts: ["hú dié", "fú dié", "hú déi", "hú tié"], ans: 0, tip: "「蝶」是複韻母 ie（dié），不要誤寫為 ei。" },
+      { id: 114, cat: "韻母辨析", q: "「結構」的正確普通話拼音是哪一項？", opts: ["jié gòu", "jéi gòu", "jié guò", "qié gòu"], ans: 0, tip: "「結」是複韻母 ie（jié），「構」是複韻母 ou（gòu）。" },
+      { id: 115, cat: "韻母辨析", q: "「水果」的正確普通話拼音是哪一項？", opts: ["shuǐ guǒ", "shuǐ gǒu", "shǔi guǒ", "suǐ guǒ"], ans: 0, tip: "「果」是合口呼複韻母 uo（guǒ），不要誤寫為 ou（狗 gǒu）。" },
+      { id: 116, cat: "韻母辨析", q: "「左右」的正確普通話拼音是哪一項？", opts: ["zuǒ yòu", "zǒu yòu", "zuǒ yuò", "zhuǒ yòu"], ans: 0, tip: "「左」是 zuǒ（uo），「右」是 yòu（ou），兩者韻母不同。" },
+      { id: 117, cat: "韻母辨析", q: "「歐洲」的正確普通話拼音是哪一項？", opts: ["Ōu zhōu", "Uō zōu", "Ōu zōu", "Āo zhōu"], ans: 0, tip: "「歐洲」讀作 Ōu zhōu，韻母都是 ou。" },
+      { id: 118, cat: "韻母辨析", q: "「驕傲」的正確普通話拼音是哪一項？", opts: ["jiāo ào", "jāo ào", "qiāo ào", "jiāo ào'"], ans: 0, tip: "「驕」是三拼音節 jiāo（聲母 j + 介母 i + 韻母 ao）。" },
+      { id: 119, cat: "韻母辨析", q: "「莊嚴」的「莊（zhuāng）」屬於哪一種音節結構？", opts: ["三拼音節（聲母+介母+韻母）", "兩拼音節", "整體認讀音節", "零聲母音節"], ans: 0, tip: "zhuāng 由聲母 zh、介母 u、韻母 ang 組成，是三拼音節。" },
+      { id: 120, cat: "韻母辨析", q: "「溫暖」的「暖（nuǎn）」中，介母是哪一個字母？", opts: ["u", "a", "n", "ü"], ans: 0, tip: "nuǎn 由聲母 n、介母 u、韻母 an 組成。" },
+      { id: 121, cat: "韻母辨析", q: "「謝謝」的正確普通話拼音是哪一項？", opts: ["xiè xie", "xèi xei", "xiè xiè", "siè sie"], ans: 0, tip: "「謝」是複韻母 ie（xiè），第二個字在口語中常讀輕聲 xiè xie。" },
+      { id: 122, cat: "韻母辨析", q: "「飛躍」的正確普通話拼音是哪一項？", opts: ["fēi yuè", "fīe yüè", "huēi yuè", "fēi yè"], ans: 0, tip: "「飛」是複韻母 ei（fēi），「躍」是整體認讀音節 yuè。" },
+      { id: 123, cat: "韻母辨析", q: "「黑夜」的正確普通話拼音是哪一項？", opts: ["hēi yè", "hīe yè", "hēi iè", "fēi yè"], ans: 0, tip: "「黑」是複韻母 ei（hēi），「夜」是整體認讀音節 yè。" },
+      { id: 124, cat: "韻母辨析", q: "「新聞」的正確普通話拼音是哪一項？", opts: ["xīn wén", "xīng wén", "xīn wéng", "xīng wéng"], ans: 0, tip: "「新」和「聞」都是前鼻音韻母，讀作 xīn wén。" },
+      { id: 125, cat: "韻母辨析", q: "「興旺」的正確普通話拼音是哪一項？", opts: ["xīng wàng", "xīn wàn", "xīng wàn", "xīn wàng"], ans: 0, tip: "「興」和「旺」都是後鼻音韻母，讀作 xīng wàng。" },
+      { id: 126, cat: "韻母辨析", q: "「陰影」的正確普通話拼音是哪一項？", opts: ["yīn yǐng", "yīng yǐn", "yīn yǐn", "yīng yǐng"], ans: 0, tip: "「陰」是前鼻音 yīn，「影」是後鼻音 yǐng，讀作 yīn yǐng。" },
+      { id: 127, cat: "韻母辨析", q: "「寧靜」兩個字的韻母都是哪一類？", opts: ["後鼻音 ing", "前鼻音 in", "前鼻後後鼻", "單韻母 i"], ans: 0, tip: "「寧靜」讀 níng jìng，兩個字都是後鼻音 ing。" },
+      { id: 128, cat: "韻母辨析", q: "「鄰近」兩個字的韻母都是哪一類？", opts: ["前鼻音 in", "後鼻音 ing", "前鼻後後鼻", "單韻母 i"], ans: 0, tip: "「鄰近」讀 lín jìn，兩個字都是前鼻音 in。" },
+      { id: 129, cat: "韻母辨析", q: "「品行」的正確普通話拼音是哪一項？", opts: ["pǐn xíng", "pǐng xín", "pǐn xín", "pǐng xíng"], ans: 0, tip: "「品」是前鼻音 pǐn，「行」是後鼻音 xíng，讀作 pǐn xíng。" },
+      { id: 130, cat: "韻母辨析", q: "「辛勤」兩個字的韻母都是哪一類？", opts: ["前鼻音 in", "後鼻音 ing", "前鼻後後鼻", "複韻母"], ans: 0, tip: "「辛勤」讀 xīn qín，兩個字都是前鼻音 in。" },
+      { id: 131, cat: "韻母辨析", q: "「清泉」的正確普通話拼音是哪一項？", opts: ["qīng quán", "qīn quán", "qīng qüán", "qīn qüán"], ans: 0, tip: "「清」是後鼻音 qīng，「泉」是前鼻音 quán（q 與 ü 相拼去兩點）。" },
+      { id: 132, cat: "韻母辨析", q: "「永遠」的正確普通話拼音是哪一項？", opts: ["yǒng yuǎn", "yǒn yuǎn", "yǒng yüǎn", "yǒng yuǎng"], ans: 0, tip: "「永」是後鼻音 yǒng，「遠」是整體認讀音節 yuǎn。" },
+      { id: 133, cat: "韻母辨析", q: "「絢麗」的「絢」正確普通話拼音是哪一項？", opts: ["xuàn", "xüàn", "xiàn", "shùn"], ans: 0, tip: "「絢」由聲母 x 與 üan 相拼，去掉兩點寫作 xuàn（絢麗 xuàn lì）。" },
+      { id: 134, cat: "韻母辨析", q: "「群眾」的正確普通話拼音是哪一項？", opts: ["qún zhòng", "qǘn zhòng", "qún zòng", "qóng zhòng"], ans: 0, tip: "「群」是 q 與 ün 相拼去掉兩點（qún），「眾」是後鼻音 zhòng。" },
+      { id: 135, cat: "韻母辨析", q: "「詢問」的正確普通話拼音是哪一項？", opts: ["xún wèn", "xǘn wèn", "xún wèng", "sún wèn"], ans: 0, tip: "「詢」是 x 與 ün 相拼去掉兩點（xún），「問」是前鼻音 wèn。" },
+      { id: 136, cat: "韻母辨析", q: "「遵循」的正確普通話拼音是哪一項？", opts: ["zūn xún", "zhūn xún", "zūn xǘn", "zōng xún"], ans: 0, tip: "「遵」是平舌音加前鼻音 zūn，「循」是 xún。" },
+      { id: 137, cat: "韻母辨析", q: "「尊嚴」的正確普通話拼音是哪一項？", opts: ["zūn yán", "zhūn yán", "zōng yán", "zūn yáng"], ans: 0, tip: "「尊」是 zūn，「嚴」是 yán，讀作 zūn yán。" },
+      { id: 138, cat: "韻母辨析", q: "「溫馨」的正確普通話拼音是哪一項？", opts: ["wēn xīn", "wēng xīng", "wēn xīng", "wēng xīn"], ans: 0, tip: "「溫馨」兩個字都是前鼻音，讀作 wēn xīn。" },
+      { id: 139, cat: "韻母辨析", q: "「純樸」的正確普通話拼音是哪一項？", opts: ["chún pǔ", "cún pǔ", "chóng pǔ", "chún bǔ"], ans: 0, tip: "「純」是翹舌音加前鼻音 chún，「樸」讀 pǔ。" },
+      { id: 140, cat: "韻母辨析", q: "「光榮」兩個字的韻母都是哪一類？", opts: ["後鼻音（uang、ong）", "前鼻音", "複韻母", "單韻母"], ans: 0, tip: "「光榮」讀 guāng róng，uang 和 ong 都是後鼻音韻母。" },
+
+      // ================= 【聲調與變調規律】 141 - 200 =================
+      { id: 141, cat: "聲調與變調", q: "漢語拼音標調口訣「有 a 不放過，無 a 找 o、e，i、u 並列標在後」，根據此規則，「開會」的正確標調是？", opts: ["kāi huì", "kāi hùi", "kaī huì", "kaī hùi"], ans: 0, tip: "kāi 有 a 標在 a 上；huì 是 i、u 並列，標在後面的 i 上。" },
+      { id: 142, cat: "聲調與變調", q: "根據標調規則，「歸隊」的正確標調是哪一項？", opts: ["guī duì", "gūi dùi", "guī dùi", "gūi duì"], ans: 0, tip: "ui 屬於 i、u 並列，聲調標在後面的 i 上，寫作 guī duì。" },
+      { id: 143, cat: "聲調與變調", q: "根據標調規則，「給與」的「給（gěi）」聲調應該標在哪個字母上？", opts: ["e 上（gěi）", "i 上（geǐ）", "g 上", "任意標註"], ans: 0, tip: "沒有 a 時找 o、e，gěi 中有 e，所以標在 e 上。" },
+      { id: 144, cat: "聲調與變調", q: "根據標調規則，「友好」的正確標調是哪一項？", opts: ["yǒu hǎo", "yoǔ haǒ", "yǒu haǒ", "yoǔ hǎo"], ans: 0, tip: "yǒu 無 a 找 o、e，標在 o 上；hǎo 有 a 不放過，標在 a 上。" },
+      { id: 145, cat: "聲調與變調", q: "根據標調規則，「飄揚」的正確標調是哪一項？", opts: ["piāo yáng", "pīao yáng", "piaō yáng", "piāo yańg"], ans: 0, tip: "「有 a 不放過」，piāo 和 yáng 都有 a，聲調均標在 a 上。" },
+      { id: 146, cat: "聲調與變調", q: "「小鳥」的正確標調是哪一項？", opts: ["xiǎo niǎo", "xǐao nǐao", "xiaǒ niaǒ", "xiǎo nǐao"], ans: 0, tip: "xiǎo 和 niǎo 都有主要元音 a，聲調標在 a 上。" },
+      { id: 147, cat: "聲調與變調", q: "「球賽」的正確標調是哪一項？", opts: ["qiú sài", "qíu saì", "qiú saì", "qíu sài"], ans: 0, tip: "qiú 是 i、u 並列標在後（u 上）；sài 有 a 標在 a 上。" },
+      { id: 148, cat: "聲調與變調", q: "「輪流」的正確標調是哪一項？", opts: ["lún liú", "lún líu", "luń liú", "lún liu"], ans: 0, tip: "lún 只有一個元音 u；liú 是 i、u 並列標在後面的 u 上。" },
+      { id: 149, cat: "聲調與變調", q: "普通話四聲調值中，「陽平（第二聲）」的調值走勢是？", opts: ["高平調（55）", "中升調（35）", "降升調（214）", "全降調（51）"], ans: 1, tip: "第二聲（陽平）由中音升到高音（35），如同問句「啊？」的語調。" },
+      { id: 150, cat: "聲調與變調", q: "普通話四聲調值中，「去聲（第四聲）」的調值走勢是？", opts: ["高平調（55）", "中升調（35）", "降升調（214）", "全降調（51）"], ans: 3, tip: "第四聲（去聲）從最高音迅速降到最低音（51），短促有力。" },
+      { id: 151, cat: "聲調與變調", q: "兩個上聲（第三聲）相連時，前一個上聲在實際口語中要變讀為第幾聲？", opts: ["第一聲（陰平）", "第二聲（陽平）", "第四聲（去聲）", "輕聲"], ans: 1, tip: "上聲連讀規律為「三三變二三」，前一個第三聲變讀為第二聲。" },
+      { id: 152, cat: "聲調與變調", q: "「老虎（lǎo hǔ）」在實際口語朗讀時，「老」字應該讀作第幾聲？", opts: ["第一聲", "第二聲（láo hǔ）", "第三聲", "第四聲"], ans: 1, tip: "「老」和「虎」本調都是第三聲，連讀時「老」變讀為第二聲。" },
+      { id: 153, cat: "聲調與變調", q: "「水果（shuǐ guǒ）」在實際口語中，「水」字變調後的讀音接近哪一項？", opts: ["shuī", "shuí（第二聲）", "shuǐ", "shuì"], ans: 1, tip: "兩個第三聲相連，前字「水」變讀為第二聲 shuí。" },
+      { id: 154, cat: "聲調與變調", q: "「表演（biǎo yǎn）」在口語連讀時，「表」字應該變讀為第幾聲？", opts: ["第二聲（biáo）", "第一聲", "第四聲", "保持第三聲"], ans: 0, tip: "「表」與「演」皆為第三聲，連讀時「表」變為第二聲。" },
+      { id: 155, cat: "聲調與變調", q: "「理想（lǐ xiǎng）」在實際朗讀時，變調後的聲調組合是？", opts: ["第二聲 + 第三聲", "第三聲 + 第二聲", "第一聲 + 第三聲", "第四聲 + 第三聲"], ans: 0, tip: "「理」由第三聲變讀為第二聲，「想」保持第三聲。" },
+      { id: 156, cat: "聲調與變調", q: "三個上聲（第三聲）連讀，如「展覽館（zhǎn lǎn guǎn）」，前兩個字通常變讀為？", opts: ["第二聲 + 第二聲 + 第三聲", "第一聲 + 第一聲 + 第三聲", "第四聲 + 第二聲 + 第三聲", "全部讀第三聲"], ans: 0, tip: "「展覽」關係緊密，三個上聲相連時常讀成「二、二、三」（zhán lán guǎn）。" },
+      { id: 157, cat: "聲調與變調", q: "「一」字在單獨念、表示序數或放在詞尾時（如「第一」、「統一」），讀第幾聲？", opts: ["第一聲（yī）", "第二聲（yí）", "第四聲（yì）", "輕聲"], ans: 0, tip: "「一」單念、作序數或詞尾時讀原調第一聲 yī。" },
+      { id: 158, cat: "聲調與變調", q: "「一」在去聲（第四聲）前面時變讀為第二聲（yí），下列哪個詞語的「一」讀 yí？", opts: ["一定", "一天", "一年", "一起"], ans: 0, tip: "「定（dìng）」是第四聲，因此「一定」的「一」變讀為第二聲 yí dìng。" },
+      { id: 159, cat: "聲調與變調", q: "「一樣」的「一」在實際朗讀時應該讀作第幾聲？", opts: ["第一聲（yī）", "第二聲（yí）", "第三聲（yǐ）", "第四聲（yì）"], ans: 1, tip: "「樣（yàng）」是第四聲，去聲前的「一」變讀為第二聲 yí yàng。" },
+      { id: 160, cat: "聲調與變調", q: "「一共」與「一塊」中的「一」，實際讀音都是哪一項？", opts: ["yī（第一聲）", "yí（第二聲）", "yì（第四聲）", "輕聲"], ans: 1, tip: "「共（gòng）」和「塊（kuài）」都是第四聲，前面的「一」都變讀為 yí。" },
+      { id: 161, cat: "聲調與變調", q: "「一」在非去聲（第一、二、三聲）前面時變讀為第四聲（yì），下列哪個詞語的「一」讀 yì？", opts: ["一天", "一定", "一樣", "一塊"], ans: 0, tip: "「天（tiān）」是第一聲（非去聲），所以「一天」的「一」變讀為第四聲 yì tiān。" },
+      { id: 162, cat: "聲調與變調", q: "「一年」的「一」在實際朗讀時應該讀作第幾聲？", opts: ["第一聲（yī）", "第二聲（yí）", "第四聲（yì）", "輕聲"], ans: 2, tip: "「年（nián）」是第二聲，非去聲前的「一」變讀為第四聲 yì nián。" },
+      { id: 163, cat: "聲調與變調", q: "「一起」與「一點」中的「一」，實際讀音都是哪一項？", opts: ["yī（第一聲）", "yí（第二聲）", "yì（第四聲）", "輕聲"], ans: 2, tip: "「起（qǐ）」和「點（diǎn）」都是第三聲，非去聲前的「一」都變讀為 yì。" },
+      { id: 164, cat: "聲調與變調", q: "「第一名」的「一」應該讀作第幾聲？", opts: ["第一聲（yī，原調）", "第二聲（yí）", "第四聲（yì）", "輕聲"], ans: 0, tip: "「第一」表示序數，「一」讀原調第一聲 dì yī míng。" },
+      { id: 165, cat: "聲調與變調", q: "「不」字的本調是第四聲（bù），當它用在去聲（第四聲）前面時，要變讀為第幾聲？", opts: ["第一聲（bū）", "第二聲（bú）", "第三聲（bǔ）", "保持第四聲（bù）"], ans: 1, tip: "「不」在去聲前變讀為第二聲 bú，如「不是 bú shì」。" },
+      { id: 166, cat: "聲調與變調", q: "「不要」的「不」在實際朗讀時應該讀作哪一項？", opts: ["bú（第二聲）", "bù（第四聲）", "bū（第一聲）", "輕聲"], ans: 0, tip: "「要（yào）」是第四聲，因此「不要」的「不」變讀為第二聲 bú yào。" },
+      { id: 167, cat: "聲調與變調", q: "下列哪一個詞語中的「不」要變讀為第二聲（bú）？", opts: ["不錯", "不多", "不能", "不好"], ans: 0, tip: "「錯（cuò）」是第四聲，去聲前的「不」變讀為 bú cuò；其餘三項後字為一、二、三聲，「不」讀原調 bù。" },
+      { id: 168, cat: "聲調與變調", q: "「不去」的「不」在實際口語中應該讀作第幾聲？", opts: ["第二聲（bú qù）", "第四聲（bù qù）", "第一聲", "第三聲"], ans: 0, tip: "「去（qù）」是第四聲，所以「不去」讀作 bú qù。" },
+      { id: 169, cat: "聲調與變調", q: "「不好」與「不能」中的「不」，實際讀音都是哪一項？", opts: ["bú（第二聲）", "bù（第四聲原調）", "bū（第一聲）", "輕聲"], ans: 1, tip: "「好（hǎo）」第三聲、「能（néng）」第二聲，非去聲前的「不」讀原調 bù。" },
+      { id: 170, cat: "聲調與變調", q: "詞語「看不見」夾在動詞中間的「不」字，通常讀作什麼聲調？", opts: ["輕聲（kàn bu jiàn）", "第一聲", "第三聲", "第四聲"], ans: 0, tip: "夾在詞語中間的「一」和「不」（如看不見、走一走）通常讀輕聲。" },
+      { id: 171, cat: "聲調與變調", q: "多音字辨析：「銀行」與「行走」中的「行」，讀音分別是？", opts: ["háng 和 xíng", "xíng 和 háng", "都是 háng", "都是 xíng"], ans: 0, tip: "「銀行」讀 yín háng，「行走」讀 xíng zǒu。" },
+      { id: 172, cat: "聲調與變調", q: "多音字辨析：「音樂」與「快樂」中的「樂」，讀音分別是？", opts: ["yuè 和 lè", "lè 和 yuè", "都是 yuè", "都是 lè"], ans: 0, tip: "「音樂」讀 yīn yuè，「快樂」讀 kuài lè。" },
+      { id: 173, cat: "聲調與變調", q: "多音字辨析：「長大」與「長短」中的「長」，讀音分別是？", opts: ["zhǎng 和 cháng", "cháng 和 zhǎng", "都是 zhǎng", "都是 cháng"], ans: 0, tip: "「長大」表示生長，讀 zhǎng dà；「長短」表示長度，讀 cháng duǎn。" },
+      { id: 174, cat: "聲調與變調", q: "多音字辨析：「處理」與「到處」中的「處」，讀音分別是？", opts: ["chǔ 和 chù", "chù 和 chǔ", "都是 chǔ", "都是 chù"], ans: 0, tip: "動詞「處理」讀 chǔ lǐ；名詞「到處」讀 dào chù。" },
+      { id: 175, cat: "聲調與變調", q: "多音字辨析：「重量」與「重複」中的「重」，讀音分別是？", opts: ["zhòng 和 chóng", "chóng 和 zhòng", "都是 zhòng", "都是 chóng"], ans: 0, tip: "「重量」讀 zhòng liàng，「重複」讀 chóng fù。" },
+      { id: 176, cat: "聲調與變調", q: "多音字辨析：「發覺」與「睡覺」中的「覺」，讀音分別是？", opts: ["jué 和 jiào", "jiào 和 jué", "都是 jué", "都是 jiào"], ans: 0, tip: "「發覺」讀 fā jué，「睡覺」讀 shuì jiào。" },
+      { id: 177, cat: "聲調與變調", q: "多音字辨析：「參加」與「人參」中的「參」，讀音分別是？", opts: ["cān 和 shēn", "shēn 和 cān", "cēn 和 shēn", "cān 和 cēn"], ans: 0, tip: "「參加」讀 cān jiā，「人參」讀 rén shēn。" },
+      { id: 178, cat: "聲調與變調", q: "多音字辨析：「勉強」與「強大」中的「強」，讀音分別是？", opts: ["qiǎng 和 qiáng", "qiáng 和 qiǎng", "jiàng 和 qiáng", "都是 qiáng"], ans: 0, tip: "「勉強」讀 miǎn qiǎng（第三聲），「強大」讀 qiáng dà（第二聲）。" },
+      { id: 179, cat: "聲調與變調", q: "多音字辨析：「提供」與「供品」中的「供」，讀音分別是？", opts: ["gōng 和 gòng", "gòng 和 gōng", "都是 gōng", "都是 gòng"], ans: 0, tip: "「提供」讀 tí gōng（第一聲），「供品」讀 gòng pǐn（第四聲）。" },
+      { id: 180, cat: "聲調與變調", q: "多音字辨析：「教書」與「教室」中的「教」，讀音分別是？", opts: ["jiāo 和 jiào", "jiào 和 jiāo", "都是 jiāo", "都是 jiào"], ans: 0, tip: "動詞「教書」讀 jiāo shū（第一聲），名詞「教室」讀 jiào shì（第四聲）。" },
+      { id: 181, cat: "聲調與變調", q: "多音字辨析：「差錯」與「出差」中的「差」，讀音分別是？", opts: ["chā 和 chāi", "chāi 和 chā", "cī 和 chāi", "chà 和 chā"], ans: 0, tip: "「差錯」讀 chā cuò，「出差」讀 chū chāi。" },
+      { id: 182, cat: "聲調與變調", q: "多音字辨析：「和平」與「暖和」中的「和」，讀音分別是？", opts: ["hé 和 huo（輕聲）", "huo 和 hé", "hè 和 hé", "都是 hé"], ans: 0, tip: "「和平」讀 hé píng，「暖和」讀 nuǎn huo。" },
+      { id: 183, cat: "聲調與變調", q: "多音字辨析：「數目」與「數一數二」中的「數」，讀音分別是？", opts: ["shù 和 shǔ", "shǔ 和 shù", "shuò 和 shù", "都是 shù"], ans: 0, tip: "名詞「數目」讀 shù mù，動詞「數一數二」讀 shǔ yī shǔ èr。" },
+      { id: 184, cat: "聲調與變調", q: "多音字辨析：「首都」與「都有」中的「都」，讀音分別是？", opts: ["dū 和 dōu", "dōu 和 dū", "都是 dū", "都是 dōu"], ans: 0, tip: "「首都」讀 shǒu dū，「都有」讀 dōu yǒu。" },
+      { id: 185, cat: "聲調與變調", q: "多音字辨析：「還原」與「還有」中的「還」，讀音分別是？", opts: ["huán 和 hái", "hái 和 huán", "都是 huán", "都是 hái"], ans: 0, tip: "「還原」表示歸還恢復，讀 huán yuán；副詞「還有」讀 hái yǒu。" },
+      { id: 186, cat: "聲調與變調", q: "多音字辨析：「朝代」與「朝陽」中的「朝」，讀音分別是？", opts: ["cháo 和 zhāo", "zhāo 和 cháo", "都是 cháo", "都是 zhāo"], ans: 0, tip: "「朝代」讀 cháo dài，「朝陽」指早晨的太陽，讀 zhāo yáng。" },
+      { id: 187, cat: "聲調與變調", q: "多音字辨析：「背誦」與「背負」中的「背」，讀音分別是？", opts: ["bèi 和 bēi", "bēi 和 bèi", "都是 bèi", "都是 bēi"], ans: 0, tip: "「背誦」讀 bèi sòng（第四聲），「背負」讀 bēi fù（第一聲）。" },
+      { id: 188, cat: "聲調與變調", q: "多音字辨析：「降落」與「投降」中的「降」，讀音分別是？", opts: ["jiàng 和 xiáng", "xiáng 和 jiàng", "都是 jiàng", "都是 xiáng"], ans: 0, tip: "「降落」讀 jiàng luò，「投降」讀 tóu xiáng。" },
+      { id: 189, cat: "聲調與變調", q: "下列哪一個雙音節詞語的第二個字必須讀「輕聲」？", opts: ["朋友（péng you）", "友誼（yǒu yì）", "同學（tóng xué）", "老師（lǎo shī）"], ans: 0, tip: "「朋友」讀 péng you，第二個字讀輕聲，拼音不標聲調。" },
+      { id: 190, cat: "聲調與變調", q: "「葡萄」的正確普通話拼音是哪一項？", opts: ["pú tao", "pú táo", "bú tao", "pú dào"], ans: 0, tip: "「葡萄」的第二個字「萄」在口語中讀輕聲，寫作 pú tao。" },
+      { id: 191, cat: "聲調與變調", q: "「玻璃」的正確普通話拼音是哪一項？", opts: ["bō li", "bō lí", "pō li", "bō lì"], ans: 0, tip: "「玻璃」的第二個字讀輕聲，寫作 bō li。" },
+      { id: 192, cat: "聲調與變調", q: "「漂亮」的正確普通話拼音是哪一項？", opts: ["piào liang", "piào liàng", "biào liang", "piāo liàng"], ans: 0, tip: "「漂亮」的「亮」在該詞中讀輕聲，寫作 piào liang。" },
+      { id: 193, cat: "聲調與變調", q: "「事情」的正確普通話拼音是哪一項？", opts: ["shì qing", "shì qíng", "sì qing", "shì qīn"], ans: 0, tip: "「事情」的「情」讀輕聲，寫作 shì qing。" },
+      { id: 194, cat: "聲調與變調", q: "「爸爸」的正確普通話拼音是哪一項？", opts: ["bà ba", "bà bà", "bā ba", "pà pa"], ans: 0, tip: "親屬稱謂重疊詞第二個字通常讀輕聲，如「爸爸 bà ba」、「媽媽 mā ma」。" },
+      { id: 195, cat: "聲調與變調", q: "名詞後綴「子」在「桌子」中讀作什麼聲調？", opts: ["輕聲（zhuō zi）", "第三聲（zhuō zǐ）", "第一聲", "第四聲"], ans: 0, tip: "作名詞後綴的「子」（如桌子、椅子、孩子）都讀輕聲 zi。" },
+      { id: 196, cat: "聲調與變調", q: "名詞後綴「頭」在「石頭」中讀作什麼聲調？", opts: ["輕聲（shí tou）", "第二聲（shí tóu）", "第三聲", "第四聲"], ans: 0, tip: "作名詞後綴的「頭」（如石頭、木頭、拳頭）都讀輕聲 tou。" },
+      { id: 197, cat: "聲調與變調", q: "普通話輕聲在拼音書寫上有什麼規則？", opts: ["不標任何聲調符號", "標一個小圓點", "統一標第一聲", "統一標第四聲"], ans: 0, tip: "輕聲在漢語拼音拼寫時不標調號，讀得又輕又短。" },
+      { id: 198, cat: "聲調與變調", q: "下列哪一組詞語的「地道」兩個字讀輕聲（表示「真正、純粹」）？", opts: ["她說得一口地道（dì dao）的普通話", "戰士們在地下挖了一條地道（dì dào）", "這條地道（dì dào）很長", "地道（dì dào）裡很涼爽"], ans: 0, tip: "形容純正、名副其實時讀輕聲 dì dao；指地下通道時讀去聲 dì dào。" },
+      { id: 199, cat: "聲調與變調", q: "「東西」一詞在表示「物品」時（如「買東西」），正確拼音是？", opts: ["dōng xi（第二字輕聲）", "dōng xī（兩個第一聲）", "dǒng xi", "dōng xí"], ans: 0, tip: "指物件時讀輕聲 dōng xi；指東面和西面方向時讀 dōng xī。" },
+      { id: 200, cat: "聲調與變調", q: "「精神」一詞在形容「有活力、神采奕奕」（如「這孩子真精神」）時，正確拼音是？", opts: ["jīng shen（第二字輕聲）", "jīng shén（第一聲+第二聲）", "jīn shén", "jīng shēn"], ans: 0, tip: "形容有生氣、有活力時讀輕聲 jīng shen；指意識、意志時讀 jīng shén。" }
+    ];
+
+const STAGES = [
+      { id: 0, name: "第一關：平翹舌迷霧谷", badge: "平翹辨音星章", start: 0, end: 20 },
+      { id: 1, name: "第二關：鼻邊音雙子峰", badge: "鼻邊清音星章", start: 20, end: 40 },
+      { id: 2, name: "第三關：送氣與隔音橋", badge: "送氣精準星章", start: 40, end: 70 },
+      { id: 3, name: "第四關：前後鼻音群島", badge: "前後鼻音星章", start: 70, end: 90 },
+      { id: 4, name: "第五關：撮口與省寫港", badge: "兩點魔法星章", start: 90, end: 110 },
+      { id: 5, name: "第六關：整體認讀燈塔", badge: "整體拼讀星章", start: 110, end: 140 },
+      { id: 6, name: "第七關：標調口訣神殿", badge: "標調大師星章", start: 140, end: 156 },
+      { id: 7, name: "第八關：「一」「不」變調雲海", badge: "變調奇兵星章", start: 156, end: 170 },
+      { id: 8, name: "第九關：多音字萬花筒", badge: "多音定音星章", start: 170, end: 188 },
+      { id: 9, name: "第十關：輕聲旋律終點站", badge: "拼音總冠軍星章", start: 188, end: 200 }
+    ];
+
+    let db = null;
+    let firebaseReady = false;
+    let soundOn = true;
+    let audioCtx = null;
+
+    let currentView = "home";
+    let activePin = "";
+    let activePlayerId = "";
+    let latestRoomData = null;
+    let unsubscribeRoom = null;
+    let broadcastChannel = null;
+    let tickerInterval = null;
+    let lastAutoRevealQIdx = -1;
+
+    function initFirebase() {
+      try {
+        if (window.firebase && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.databaseURL) {
+          if (!firebase.apps.length) {
+            firebase.initializeApp(FIREBASE_CONFIG);
+          }
+          db = firebase.database();
+          firebaseReady = true;
+          updateSyncPill(true);
+        } else {
+          updateSyncPill(false);
+        }
+      } catch (err) {
+        firebaseReady = false;
+        updateSyncPill(false);
+      }
+
+      if ("BroadcastChannel" in window) {
+        broadcastChannel = new BroadcastChannel("hk_pinyin_kahoot_channel");
+        broadcastChannel.onmessage = (ev) => {
+          if (ev.data && ev.data.type === "room_update" && ev.data.pin === activePin && !firebaseReady) {
+            latestRoomData = ev.data.room;
+            renderCurrentView();
+          }
+        };
+      }
+    }
+
+    function updateSyncPill(online) {
+      const pill = document.getElementById("syncStatusPill");
+      if (!pill) return;
+      if (online) {
+        pill.className = "stat-pill sync-ok";
+        pill.textContent = "雲端同步：Firebase 已就緒";
+      } else {
+        pill.className = "stat-pill sync-local";
+        pill.textContent = "本機模式：同裝置／分頁同步";
+      }
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      const btn = document.getElementById("soundBtn");
+      if (btn) btn.textContent = `音效：${soundOn ? "開" : "關"}`;
+      if (soundOn) playTone("ok");
+    }
+
+    function playTone(kind) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (kind === "ok") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(880, now + 0.12);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.29);
+        } else if (kind === "win") {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.type = "triangle";
+            o.frequency.setValueAtTime(f, now + i * 0.08);
+            g.gain.setValueAtTime(0.14, now + i * 0.08);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.34);
+            o.start(now + i * 0.08);
+            o.stop(now + i * 0.08 + 0.35);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function roomRef(pin) {
+      return db ? db.ref(`kahoot_rooms/${pin}`) : null;
+    }
+
+    function saveLocalRoom(pin, roomObj) {
+      try {
+        localStorage.setItem(LOCAL_ROOM_PREFIX + pin, JSON.stringify(roomObj));
+      } catch (e) {}
+      if (broadcastChannel) {
+        try {
+          broadcastChannel.postMessage({ type: "room_update", pin, room: roomObj });
+        } catch (e) {}
+      }
+    }
+
+    function loadLocalRoom(pin) {
+      try {
+        const raw = localStorage.getItem(LOCAL_ROOM_PREFIX + pin);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function writeRoom(pin, roomObj) {
+      latestRoomData = roomObj;
+      saveLocalRoom(pin, roomObj);
+      if (firebaseReady && db) {
+        try {
+          await roomRef(pin).set(roomObj);
+        } catch (e) {
+          updateSyncPill(false);
+        }
+      }
+      renderCurrentView();
+    }
+
+    async function readRoomOnce(pin) {
+      if (firebaseReady && db) {
+        try {
+          const snap = await roomRef(pin).once("value");
+          if (snap.exists()) {
+            const val = snap.val();
+            saveLocalRoom(pin, val);
+            return val;
+          }
+        } catch (e) {}
+      }
+      return loadLocalRoom(pin);
+    }
+
+    function subscribeToRoom(pin) {
+      stopRoomSubscription();
+      activePin = pin;
+      const cached = loadLocalRoom(pin);
+      if (cached) {
+        latestRoomData = cached;
+      }
+      if (firebaseReady && db) {
+        const ref = roomRef(pin);
+        const handler = (snap) => {
+          if (snap.exists()) {
+            latestRoomData = snap.val();
+            saveLocalRoom(pin, latestRoomData);
+            renderCurrentView();
+          }
+        };
+        ref.on("value", handler);
+        unsubscribeRoom = () => ref.off("value", handler);
+      }
+    }
+
+    function stopRoomSubscription() {
+      if (typeof unsubscribeRoom === "function") {
+        unsubscribeRoom();
+        unsubscribeRoom = null;
+      }
+    }
+
+    function stopTicker() {
+      if (tickerInterval) {
+        clearInterval(tickerInterval);
+        tickerInterval = null;
+      }
+    }
+
+    function ensureTicker() {
+      stopTicker();
+      tickerInterval = setInterval(() => {
+        if (!latestRoomData || latestRoomData.status !== "playing") return;
+        const remaining = getRemainingSeconds(latestRoomData);
+        const numEl = document.getElementById("liveTimerNum");
+        if (numEl) {
+          numEl.textContent = `${remaining} 秒`;
+          numEl.className = remaining <= 5 ? "timer-num urgent" : "timer-num";
+        }
+        if (remaining <= 0 && currentView === "host_room" && !latestRoomData.revealed) {
+          const qIdx = latestRoomData.currentIndex || 0;
+          if (lastAutoRevealQIdx !== qIdx) {
+            lastAutoRevealQIdx = qIdx;
+            revealQuestionResult();
+          }
+        }
+      }, 250);
+    }
+
+    function getRemainingSeconds(room) {
+      if (!room || !room.questionStartedAt) return QUESTION_TIME_LIMIT;
+      const elapsed = Math.floor((Date.now() - Number(room.questionStartedAt)) / 1000);
+      return Math.max(0, QUESTION_TIME_LIMIT - elapsed);
+    }
+
+    function generatePin() {
+      return String(Math.floor(100000 + Math.random() * 900000));
+    }
+
+    function buildQuestionDeck(category, count) {
+      const pool = category === "全部"
+        ? [...QUESTIONS]
+        : QUESTIONS.filter((q) => q.cat === category);
+      const shuffled = pool.sort(() => Math.random() - 0.5);
+      const safeCount = Math.max(1, Math.min(shuffled.length, Number(count) || 10));
+      return shuffled.slice(0, safeCount).map((q) => q.id);
+    }
+
+    function getQuestionById(id) {
+      return QUESTIONS.find((q) => q.id === Number(id)) || QUESTIONS[0];
+    }
+
+    function goHome() {
+      stopTicker();
+      stopRoomSubscription();
+      currentView = "home";
+      renderCurrentView();
+    }
+
+    function renderCurrentView() {
+      const main = document.getElementById("appMain");
+      if (!main) return;
+      if (currentView === "home") {
+        renderHome(main);
+      } else if (currentView === "host_setup") {
+        renderHostSetup(main);
+      } else if (currentView === "host_room") {
+        renderHostRoom(main);
+      } else if (currentView === "student_join") {
+        renderStudentJoin(main);
+      } else if (currentView === "student_room") {
+        renderStudentRoom(main);
+      }
+    }
+
+    function renderHome(main) {
+      main.innerHTML = `
+        <section class="card hero-banner">
+          <div class="hero-grid">
+            <div>
+              <span class="hero-chip">香港小六普通話拼音・全班 22 人連線比賽</span>
+              <h1 class="hero-title">像 Kahoot 一樣全班同時搶答，決出拼音前三名！</h1>
+              <p class="hero-desc">
+                收錄完整 200 題香港小六拼音題庫。每題限時 <strong>30 秒</strong>，計分<strong>只看準確率</strong>（答對固定 <strong>+100 分</strong>，不看作答快慢），最後自動統計總分並頒發前三名！
+              </p>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn btn-gold" type="button" onclick="openHostSetup()">我是老師：建立比賽房間</button>
+                <button class="btn btn-outline" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.42);" type="button" onclick="openStudentJoin()">我是學生：輸入 PIN 碼加入</button>
+              </div>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat-item">
+                <div class="hero-stat-val">22 人</div>
+                <div class="hero-stat-lbl">班級同步參賽上限</div>
+              </div>
+              <div class="hero-stat-item">
+                <div class="hero-stat-val">30 秒</div>
+                <div class="hero-stat-lbl">每題固定限時作答</div>
+              </div>
+              <div class="hero-stat-item">
+                <div class="hero-stat-val">+100 分</div>
+                <div class="hero-stat-lbl">答對即得（不計快慢）</div>
+              </div>
+              <div class="hero-stat-item">
+                <div class="hero-stat-val">200 題</div>
+                <div class="hero-stat-lbl">聲母・韻母・聲調變調</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="role-grid">
+          <button class="role-card" type="button" onclick="openHostSetup()">
+            <div>
+              <span class="cat-tag">主持人 / 投影畫面</span>
+              <h2 style="margin:10px 0 6px; font-size:21px;">老師控場模式</h2>
+              <p style="margin:0; font-size:14px; color:var(--ink-sub);">
+                產生 6 位數房間 PIN 碼、自選題數與範疇、查看全班 22 位同學加入狀態、控制 30 秒倒數與公佈解析，最後揭曉前三名。
+              </p>
+            </div>
+            <strong style="color:#1D4ED8; font-size:14px;">前往建立房間 →</strong>
+          </button>
+
+          <button class="role-card" type="button" onclick="openStudentJoin()">
+            <div>
+              <span class="cat-tag" style="background:#FEF3C7; color:#B45309;">22 台學生平板</span>
+              <h2 style="margin:10px 0 6px; font-size:21px;">學生作答模式</h2>
+              <p style="margin:0; font-size:14px; color:var(--ink-sub);">
+                輸入 PIN 碼與座號＋姓名即可加入比賽，在 30 秒內點擊 A / B / C / D 作答，即時累積總分並查看最終名次。
+              </p>
+            </div>
+            <strong style="color:#B45309; font-size:14px;">前往輸入 PIN 碼 →</strong>
+          </button>
+        </section>
+      `;
+    }
+
+    function openHostSetup() {
+      stopTicker();
+      currentView = "host_setup";
+      renderCurrentView();
+    }
+
+    function renderHostSetup(main) {
+      main.innerHTML = `
+        <section class="card">
+          <h2 style="margin:0 0 6px; font-size:22px;">建立班級比賽房間（老師端）</h2>
+          <p style="margin:0; font-size:14px; color:var(--ink-sub);">
+            每題限時 30 秒，答對一律得 100 分（不看作答快慢）。
+          </p>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="hostCategory">題目範疇</label>
+              <select id="hostCategory" class="form-control">
+                <option value="全部">全部題庫（1–200 題）</option>
+                <option value="聲母辨析">聲母辨析（1–70 題）</option>
+                <option value="韻母辨析">韻母辨析（71–140 題）</option>
+                <option value="聲調與變調">聲調與變調（141–200 題）</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="hostCount">本場題數</label>
+              <select id="hostCount" class="form-control">
+                <option value="10">10 題（約 5 分鐘）</option>
+                <option value="15">15 題（約 7–8 分鐘）</option>
+                <option value="20" selected>20 題（約 10 分鐘）</option>
+                <option value="30">30 題（完整挑戰）</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
+            <button class="btn btn-primary" type="button" onclick="createRoom()">產生 6 位數 PIN 碼並進入大廳</button>
+            <button class="btn btn-outline" type="button" onclick="goHome()">返回</button>
+          </div>
+        </section>
+      `;
+    }
+
+    async function createRoom() {
+      const category = document.getElementById("hostCategory")?.value || "全部";
+      const count = Number(document.getElementById("hostCount")?.value || 20);
+      const pin = generatePin();
+      const questionIds = buildQuestionDeck(category, count);
+
+      const roomObj = {
+        pin,
+        category,
+        questionIds,
+        status: "lobby",
+        currentIndex: 0,
+        questionStartedAt: 0,
+        revealed: false,
+        players: {},
+        createdAt: Date.now()
+      };
+
+      activePin = pin;
+      latestRoomData = roomObj;
+      await writeRoom(pin, roomObj);
+      subscribeToRoom(pin);
+      currentView = "host_room";
+      renderCurrentView();
+    }
+
+    async function simulate22Students() {
+      if (!latestRoomData) return;
+      const room = JSON.parse(JSON.stringify(latestRoomData));
+      room.players = room.players || {};
+      const surnames = ["陳", "李", "黃", "張", "林", "吳", "周", "鄭", "梁", "謝", "何", "許"];
+      const given = ["志明", "家豪", "詩婷", "嘉怡", "俊傑", "雅雯", "子軒", "曉彤", "宇軒", "芷晴", "浩然", "心怡"];
+      for (let i = 1; i <= MAX_CLASS_SIZE; i++) {
+        const seat = String(i).padStart(2, "0");
+        const id = `sim_${seat}`;
+        if (!room.players[id]) {
+          room.players[id] = {
+            id,
+            name: `${seat} ${surnames[i % surnames.length]}${given[i % given.length]}`,
+            score: 0,
+            correctCount: 0,
+            answers: {}
+          };
+        }
+      }
+      await writeRoom(room.pin, room);
+    }
+
+    async function startGameFromLobby() {
+      if (!latestRoomData) return;
+      const room = JSON.parse(JSON.stringify(latestRoomData));
+      room.status = "playing";
+      room.currentIndex = 0;
+      room.questionStartedAt = Date.now();
+      room.revealed = false;
+      lastAutoRevealQIdx = -1;
+      await writeRoom(room.pin, room);
+      ensureTicker();
+    }
+
+    async function revealQuestionResult() {
+      if (!latestRoomData || latestRoomData.revealed) return;
+      const room = JSON.parse(JSON.stringify(latestRoomData));
+      const qIdx = room.currentIndex || 0;
+      const qObj = getQuestionById(room.questionIds[qIdx]);
+      const players = room.players || {};
+
+      Object.keys(players).forEach((pid) => {
+        const p = players[pid];
+        p.answers = p.answers || {};
+        const ansRecord = p.answers[qIdx];
+        if (ansRecord && !ansRecord.graded && Number(ansRecord.choice) === qObj.ans) {
+          ansRecord.graded = true;
+          ansRecord.isCorrect = true;
+          p.score = (Number(p.score) || 0) + POINTS_PER_CORRECT;
+          p.correctCount = (Number(p.correctCount) || 0) + 1;
+        } else if (ansRecord && !ansRecord.graded) {
+          ansRecord.graded = true;
+          ansRecord.isCorrect = false;
+        }
+      });
+
+      room.players = players;
+      room.revealed = true;
+      await writeRoom(room.pin, room);
+    }
+
+    async function nextQuestionOrFinish() {
+      if (!latestRoomData) return;
+      const room = JSON.parse(JSON.stringify(latestRoomData));
+      if (!room.revealed) {
+        await revealQuestionResult();
+        return;
+      }
+      const nextIdx = (room.currentIndex || 0) + 1;
+      if (nextIdx < room.questionIds.length) {
+        room.currentIndex = nextIdx;
+        room.questionStartedAt = Date.now();
+        room.revealed = false;
+        await writeRoom(room.pin, room);
+        ensureTicker();
+      } else {
+        stopTicker();
+        room.status = "finished";
+        await writeRoom(room.pin, room);
+        playTone("win");
+      }
+    }
+
+    function getSortedPlayers(room) {
+      const list = Object.values((room && room.players) || {});
+      return list.sort((a, b) => {
+        const scoreDiff = (Number(b.score) || 0) - (Number(a.score) || 0);
+        if (scoreDiff !== 0) return scoreDiff;
+        return String(a.name || "").localeCompare(String(b.name || ""), "zh-Hant");
+      });
+    }
+
+    function renderHostRoom(main) {
+      const room = latestRoomData;
+      if (!room) {
+        main.innerHTML = `<section class="card"><p>載入房間中...</p></section>`;
+        return;
+      }
+      const players = getSortedPlayers(room);
+      const totalQ = room.questionIds.length;
+
+      if (room.status === "lobby") {
+        const chipsHtml = players.length
+          ? players.map((p) => `<span class="player-chip">${escapeHtml(p.name)}</span>`).join("")
+          : `<span style="color:var(--ink-muted); font-size:14px;">尚未有同學加入，請請同學輸入 PIN 碼 ${escapeHtml(room.pin)}</span>`;
+
+        main.innerHTML = `
+          <section class="card">
+            <div class="pin-box">
+              <div>
+                <div style="font-size:13px; font-weight:800; color:#1E40AF;">本場比賽 PIN 碼（請告訴全班同學）</div>
+                <div class="pin-code">${escapeHtml(room.pin)}</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:15px; font-weight:900;">已加入：${players.length} / ${MAX_CLASS_SIZE} 位同學</div>
+                <div style="font-size:13px; color:var(--ink-sub);">範疇：${escapeHtml(room.category)} · 共 ${totalQ} 題 · 每題 30 秒</div>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+              <button class="btn btn-green" type="button" onclick="startGameFromLobby()">開始比賽（共 ${totalQ} 題）</button>
+              <button class="btn btn-outline" type="button" onclick="simulate22Students()">模擬加入 22 位同學（測試用）</button>
+              <button class="btn btn-outline" type="button" onclick="goHome()">結束房間</button>
+            </div>
+
+            <div style="margin-top:20px;">
+              <strong>班級加入名單（${players.length} / ${MAX_CLASS_SIZE}）</strong>
+              <div class="player-chips">${chipsHtml}</div>
+            </div>
+          </section>
+        `;
+        return;
+      }
+
+      if (room.status === "playing") {
+        ensureTicker();
+        const qIdx = room.currentIndex || 0;
+        const qObj = getQuestionById(room.questionIds[qIdx]);
+        const remaining = getRemainingSeconds(room);
+        const letters = ["A", "B", "C", "D"];
+        const answeredCount = players.filter((p) => p.answers && p.answers[qIdx] !== undefined).length;
+
+        const optsHtml = qObj.opts.map((opt, idx) => {
+          let cls = "opt-btn";
+          if (room.revealed && idx === qObj.ans) cls += " correct";
+          return `
+            <div class="${cls}" style="cursor:default;">
+              <span class="opt-letter">${letters[idx]}</span>
+              <span>${escapeHtml(opt)}</span>
+            </div>
+          `;
+        }).join("");
+
+        const tipHtml = room.revealed
+          ? `
+            <div class="tip-panel">
+              <strong>正確答案：${letters[qObj.ans]}・${escapeHtml(qObj.opts[qObj.ans])}（答對 +${POINTS_PER_CORRECT} 分）</strong>
+              <div style="margin-top:4px; font-size:14px;">普通話小錦囊：${escapeHtml(qObj.tip)}</div>
+            </div>
+          `
+          : "";
+
+        const top5Html = players.slice(0, 5).map((p, i) => `
+          <tr>
+            <td><strong>第 ${i + 1} 名</strong></td>
+            <td>${escapeHtml(p.name)}</td>
+            <td><strong>${Number(p.score) || 0} 分</strong></td>
+          </tr>
+        `).join("");
+
+        main.innerHTML = `
+          <section class="card">
+            <div class="timer-banner">
+              <div>
+                <span class="cat-tag">${escapeHtml(qObj.cat)}</span>
+                <strong style="margin-left:8px;">第 ${qIdx + 1} / ${totalQ} 題</strong>
+                <span style="margin-left:10px; font-size:13px; color:var(--ink-sub);">已作答：${answeredCount} / ${players.length} 人</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span id="liveTimerNum" class="${remaining <= 5 ? "timer-num urgent" : "timer-num"}">${remaining} 秒</span>
+                ${
+                  !room.revealed
+                    ? `<button class="btn btn-gold btn-sm" type="button" onclick="revealQuestionResult()">公佈本題答案</button>`
+                    : `<button class="btn btn-primary btn-sm" type="button" onclick="nextQuestionOrFinish()">${qIdx + 1 < totalQ ? "下一題 →" : "查看前三名結算"}</button>`
+                }
+              </div>
+            </div>
+
+            <h2 class="q-prompt">${qObj.id}. ${escapeHtml(qObj.q)}</h2>
+            <div class="options-grid">${optsHtml}</div>
+            ${tipHtml}
+          </section>
+
+          <section class="card">
+            <strong>即時總分榜（前 5 名）</strong>
+            <table class="score-table">
+              <thead>
+                <tr><th>名次</th><th>座號／姓名</th><th>目前總分</th></tr>
+              </thead>
+              <tbody>${top5Html || `<tr><td colspan="3">尚無作答紀錄</td></tr>`}</tbody>
+            </table>
+          </section>
+        `;
+        return;
+      }
+
+      renderFinalResults(main, room, players, true);
+    }
+
+    function renderFinalResults(main, room, players, isHost) {
+      const p1 = players[0] || { name: "從缺", score: 0 };
+      const p2 = players[1] || { name: "從缺", score: 0 };
+      const p3 = players[2] || { name: "從缺", score: 0 };
+
+      const rowsHtml = players.map((p, idx) => `
+        <tr>
+          <td><strong>第 ${idx + 1} 名</strong></td>
+          <td>${escapeHtml(p.name)}</td>
+          <td>${Number(p.correctCount) || 0} / ${room.questionIds.length} 題</td>
+          <td><strong>${Number(p.score) || 0} 分</strong></td>
+        </tr>
+      `).join("");
+
+      main.innerHTML = `
+        <section class="card" style="text-align:center;">
+          <span class="cat-tag">比賽圓滿結束・總分結算</span>
+          <h2 style="margin:10px 0 4px; font-size:26px;">班級拼音大冒險・前三名頒獎台</h2>
+          <p style="margin:0; font-size:14px; color:var(--ink-sub);">計分規則：每題限時 30 秒，答對一題 +100 分（只看準確率）</p>
+
+          <div class="podium-grid">
+            <div class="podium-card rank-2">
+              <div style="font-size:13px; font-weight:900; color:#475569;">🥈 第二名</div>
+              <div style="font-size:20px; font-weight:900; margin:6px 0;">${escapeHtml(p2.name)}</div>
+              <div style="font-size:18px; font-weight:900; color:#1D4ED8;">${Number(p2.score) || 0} 分</div>
+            </div>
+
+            <div class="podium-card rank-1">
+              <div style="font-size:14px; font-weight:900; color:#B45309;">🥇 第一名（總冠軍）</div>
+              <div style="font-size:24px; font-weight:900; margin:6px 0;">${escapeHtml(p1.name)}</div>
+              <div style="font-size:22px; font-weight:900; color:#B45309;">${Number(p1.score) || 0} 分</div>
+            </div>
+
+            <div class="podium-card rank-3">
+              <div style="font-size:13px; font-weight:900; color:#C2410C;">🥉 第三名</div>
+              <div style="font-size:20px; font-weight:900; margin:6px 0;">${escapeHtml(p3.name)}</div>
+              <div style="font-size:18px; font-weight:900; color:#C2410C;">${Number(p3.score) || 0} 分</div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            ${isHost ? `<button class="btn btn-primary" type="button" onclick="openHostSetup()">再開新的一局</button>` : ""}
+            <button class="btn btn-outline" type="button" onclick="goHome()">返回首頁</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <strong>全班完整總分排行榜（共 ${players.length} 位參賽同學）</strong>
+          <table class="score-table">
+            <thead>
+              <tr><th>名次</th><th>座號／姓名</th><th>答對題數</th><th>總分</th></tr>
+            </thead>
+            <tbody>${rowsHtml || `<tr><td colspan="4">無參賽紀錄</td></tr>`}</tbody>
+          </table>
+        </section>
+      `;
+    }
+
+    function openStudentJoin() {
+      stopTicker();
+      currentView = "student_join";
+      renderCurrentView();
+    }
+
+    function renderStudentJoin(main) {
+      main.innerHTML = `
+        <section class="card">
+          <h2 style="margin:0 0 6px; font-size:22px;">加入班級比賽（學生平板端）</h2>
+          <p style="margin:0; font-size:14px; color:var(--ink-sub);">
+            請輸入老師提供的 6 位數 PIN 碼，以及你的座號與姓名。
+          </p>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="joinPin">6 位數比賽 PIN 碼</label>
+              <input id="joinPin" class="form-control" type="text" inputmode="numeric" maxlength="6" placeholder="例如：123456" />
+            </div>
+            <div class="form-group">
+              <label for="joinName">你的座號與姓名</label>
+              <input id="joinName" class="form-control" type="text" maxlength="24" placeholder="例如：01 陳小明" />
+            </div>
+          </div>
+
+          <div id="joinError" style="color:#DC2626; font-weight:800; font-size:14px; margin-bottom:10px;"></div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-gold" type="button" onclick="submitStudentJoin()">進入比賽大廳</button>
+            <button class="btn btn-outline" type="button" onclick="goHome()">返回</button>
+          </div>
+        </section>
+      `;
+    }
+
+    async function submitStudentJoin() {
+      const pin = String(document.getElementById("joinPin")?.value || "").trim();
+      const name = String(document.getElementById("joinName")?.value || "").trim();
+      const errEl = document.getElementById("joinError");
+
+      if (!/^\d{6}$/.test(pin)) {
+        if (errEl) errEl.textContent = "請輸入正確的 6 位數 PIN 碼。";
+        return;
+      }
+      if (!name) {
+        if (errEl) errEl.textContent = "請輸入你的座號與姓名。";
+        return;
+      }
+
+      const room = await readRoomOnce(pin);
+      if (!room) {
+        if (errEl) errEl.textContent = "找不到這個 PIN 碼的房間，請確認老師是否已建立房間。";
+        return;
+      }
+
+      const existingList = Object.values(room.players || {});
+      const sameName = existingList.find((p) => String(p.name).trim() === name);
+      if (!sameName && existingList.length >= MAX_CLASS_SIZE) {
+        if (errEl) errEl.textContent = "本班 22 個參賽名額已滿，請洽詢老師。";
+        return;
+      }
+
+      const pid = sameName ? sameName.id : `stu_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      const updatedRoom = JSON.parse(JSON.stringify(room));
+      updatedRoom.players = updatedRoom.players || {};
+      if (!updatedRoom.players[pid]) {
+        updatedRoom.players[pid] = {
+          id: pid,
+          name,
+          score: 0,
+          correctCount: 0,
+          answers: {}
+        };
+      }
+
+      activePlayerId = pid;
+      activePin = pin;
+      latestRoomData = updatedRoom;
+      await writeRoom(pin, updatedRoom);
+      subscribeToRoom(pin);
+      currentView = "student_room";
+      renderCurrentView();
+    }
+
+    async function submitStudentAnswer(optIdx) {
+      if (!latestRoomData || latestRoomData.status !== "playing" || latestRoomData.revealed) return;
+      if (getRemainingSeconds(latestRoomData) <= 0) return;
+
+      const room = JSON.parse(JSON.stringify(latestRoomData));
+      const qIdx = room.currentIndex || 0;
+      room.players = room.players || {};
+      const me = room.players[activePlayerId];
+      if (!me) return;
+
+      me.answers = me.answers || {};
+      if (me.answers[qIdx] !== undefined) return;
+
+      me.answers[qIdx] = {
+        choice: optIdx,
+        graded: false,
+        isCorrect: false
+      };
+
+      playTone("ok");
+      await writeRoom(room.pin, room);
+    }
+
+    function renderStudentRoom(main) {
+      const room = latestRoomData;
+      if (!room) {
+        main.innerHTML = `<section class="card"><p>正在連線至比賽房間...</p></section>`;
+        return;
+      }
+
+      const players = getSortedPlayers(room);
+      const me = (room.players && room.players[activePlayerId]) || { name: "同學", score: 0, answers: {} };
+      const myScore = Number(me.score) || 0;
+      const myRankIdx = players.findIndex((p) => p.id === activePlayerId);
+      const myRankText = myRankIdx >= 0 ? `第 ${myRankIdx + 1} 名` : "參賽中";
+
+      if (room.status === "lobby") {
+        main.innerHTML = `
+          <section class="card" style="text-align:center; padding:32px 20px;">
+            <span class="cat-tag">PIN 碼：${escapeHtml(room.pin)}</span>
+            <h2 style="margin:12px 0 6px; font-size:24px;">已加入比賽大廳！</h2>
+            <p style="margin:0 0 14px; font-size:15px; color:var(--ink-sub);">
+              參賽身分：<strong>${escapeHtml(me.name)}</strong> · 目前已加入 <strong>${players.length} / ${MAX_CLASS_SIZE}</strong> 人
+            </p>
+            <p style="margin:0; font-size:14px; color:var(--ink-muted);">請看著投影幕，等待老師按下「開始比賽」…</p>
+          </section>
+        `;
+        return;
+      }
+
+      if (room.status === "playing") {
+        ensureTicker();
+        const qIdx = room.currentIndex || 0;
+        const totalQ = room.questionIds.length;
+        const qObj = getQuestionById(room.questionIds[qIdx]);
+        const remaining = getRemainingSeconds(room);
+        const myAns = me.answers && me.answers[qIdx];
+        const hasAnswered = myAns !== undefined;
+        const letters = ["A", "B", "C", "D"];
+
+        const optsHtml = qObj.opts.map((opt, idx) => {
+          let cls = "opt-btn";
+          if (hasAnswered && Number(myAns.choice) === idx) cls += " selected";
+          if (room.revealed) {
+            if (idx === qObj.ans) cls += " correct";
+            else if (hasAnswered && Number(myAns.choice) === idx && idx !== qObj.ans) cls += " wrong";
+          }
+          const disabled = hasAnswered || room.revealed || remaining <= 0;
+          return `
+            <button class="${cls}" type="button" ${disabled ? "disabled" : ""} onclick="submitStudentAnswer(${idx})">
+              <span class="opt-letter">${letters[idx]}</span>
+              <span>${escapeHtml(opt)}</span>
+            </button>
+          `;
+        }).join("");
+
+        let feedbackHtml = "";
+        if (room.revealed) {
+          const isOk = hasAnswered && Number(myAns.choice) === qObj.ans;
+          feedbackHtml = `
+            <div class="tip-panel">
+              <strong>${isOk ? `本題答對（+${POINTS_PER_CORRECT} 分）！` : `本題未得分，正確答案為 ${letters[qObj.ans]}・${escapeHtml(qObj.opts[qObj.ans])}`}</strong>
+              <div style="margin-top:4px; font-size:14px;">普通話小錦囊：${escapeHtml(qObj.tip)}</div>
+            </div>
+          `;
+        } else if (hasAnswered) {
+          feedbackHtml = `
+            <div class="tip-panel" style="background:#EFF6FF; border-color:#93C5FD;">
+              <strong>已送出答案（${letters[Number(myAns.choice)]}），等待時間結束或老師公佈答案…</strong>
+            </div>
+          `;
+        }
+
+        main.innerHTML = `
+          <section class="card">
+            <div class="timer-banner">
+              <div>
+                <span class="cat-tag">${escapeHtml(me.name)}</span>
+                <strong style="margin-left:8px;">總分：${myScore} 分</strong>
+                <span style="margin-left:8px; font-size:13px; color:var(--ink-sub);">（${myRankText}）</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span style="font-size:13px; font-weight:800;">第 ${qIdx + 1} / ${totalQ} 題</span>
+                <span id="liveTimerNum" class="${remaining <= 5 ? "timer-num urgent" : "timer-num"}">${remaining} 秒</span>
+              </div>
+            </div>
+
+            <h2 class="q-prompt">${qObj.id}. ${escapeHtml(qObj.q)}</h2>
+            <div class="options-grid">${optsHtml}</div>
+            ${feedbackHtml}
+          </section>
+        `;
+        return;
+      }
+
+      renderFinalResults(main, room, players, false);
+    }
+
+    initFirebase();
+    goHome();
+  </script>
+</body>
+</html>
